@@ -1,0 +1,154 @@
+# CLAUDE.md — Portail web TEVUNOR AI
+
+Règles, conventions et décisions du projet. À lire avant toute modification et à
+mettre à jour à chaque décision structurante.
+
+## 1. Le projet
+
+Portail institutionnel bilingue (FR par défaut, EN complet) de **TEVUNOR AI**,
+deeptech en intelligence artificielle médicale. Il présente la vision, les trois
+cofondateurs, l'approche et le produit en conception **EZERIA**, un assistant de
+recherche clinique dont la première application envisagée est la préparation de
+la revue des critères d'essais cliniques en oncologie (cancer du sein en premier
+exemple).
+
+Publics : cliniciens, chercheurs, partenaires, incubateurs, investisseurs, presse.
+
+## 2. Règles non négociables
+
+1. **Aucune mise en production sans l'accord explicite et écrit de Louis.**
+   Les prévisualisations privées sont autorisées ; la production non.
+2. **Aucun commit direct sur `main`.** Tout passe par une branche et une pull
+   request avec CI verte.
+3. **Le dépôt est public** : jamais de secret, de lien privé de travail, de nom
+   de fichier de travail, ni de donnée personnelle non validée.
+4. **Prévisualisations hors indexation** (`noindex`) et sans URL canonique
+   tant que le domaine n'est pas validé.
+
+## 3. Règles de contenu (crédibilité scientifique)
+
+- Signatures exactes, à ne jamais modifier :
+  - FR : « L'intelligence qui éclaire la médecine. » (italique sur « la médecine. »)
+  - EN : “Intelligence that illuminates medicine.” (italique sur “medicine.”)
+- Toujours distinguer la marque **TEVUNOR AI** du produit **EZERIA**.
+- EZERIA est **en conception**. Ne jamais écrire qu'EZERIA traite ou guérit,
+  pose un diagnostic, prescrit, détermine l'éligibilité à un essai ou remplace
+  un professionnel.
+- Ne rien inventer : ni chiffres d'impact, résultats, témoignages, clients,
+  hôpitaux partenaires, financement, siège, intégration hospitalière,
+  incubateur, certification ou conformité réglementaire.
+- Contenus fictifs réservés à la démonstration (dossier, protocoles A/B,
+  messages d'exemple), toujours signalés comme tels.
+- Cofondateurs, dans cet ordre et avec le même poids visuel :
+  Gael Kamdem, PhD — Cofondateur · Raissa Nzouadjeu, MSc — Cofondatrice ·
+  Jordan Yiyueme, MSc — Cofondateur. Initiales GK, RN, JY. Aucun faux portrait
+  ni parcours inventé ; champs vides masqués.
+- La photo des cliniciens (research) n'est jamais associée aux fondateurs ni
+  présentée comme des partenaires réels.
+- Adresse `contact@tevunor-ai.ca` **fictive** : affichée avec la mention
+  « Adresse fictive de démonstration. Aucun message ne sera envoyé. » /
+  « Example address. No email will be sent. » Aucun envoi, aucun `mailto`,
+  aucune transmission réseau tant qu'une adresse réelle n'est pas validée.
+- Ton humain, précis et sobre ; termes scientifiques expliqués ; pas de
+  superlatifs ni de slogans supplémentaires.
+- Aucun mélange de langues : chaque texte, titre, alt, message et état existe
+  en FR et en EN.
+
+## 4. Charte graphique
+
+Source des valeurs : `src/styles/tokens.css` (repris de `marque/charte.css`).
+Aucune couleur en dur hors de ce fichier.
+
+| Jeton | Valeur | Usage |
+| --- | --- | --- |
+| `--tevu-nuit` | #021224 | Fond principal, ouverture, navigation, pied de page |
+| `--tevu-encre` | #071E36 | Titres sur clair, texte sur bouton doré |
+| `--tevu-texte` | #40536A | Paragraphes sur blanc |
+| `--tevu-or` | #E8C889 | Symbole, accents et détails **sur fond nuit uniquement** |
+| `--tevu-bronze` | #876128 | Accents et intertitres sur fond clair |
+| `--tevu-blanc` | #FFFFFF | Surfaces, texte sur nuit |
+| `--tevu-brume` | #EEF4F7 | Sections secondaires |
+| `--tevu-ligne` | #D1DCE4 | Séparateurs, bordures |
+| `--tevu-documente` | #126454 | Statut « Documenté » |
+| `--tevu-a-verifier` | #85601E | Statut « À vérifier » |
+| `--tevu-focus` | #2892EB | Indicateur de focus |
+| `--tevu-cta` | linear-gradient(110deg, #F1D59F, #E2BB74) | Bouton principal, texte nuit |
+
+- Titres : `'Times New Roman', Times, serif`, graisse normale, interlignage ~1,06.
+- Interface : `'Segoe UI', system-ui, Arial, sans-serif`, corps 17–20 px,
+  interlignage 1,55–1,7, libellés ≥ 14 px.
+- Titre principal 64–96 px (36–52 px mobile), sans césure.
+- Grille 12 colonnes (4 sur mobile), largeur max 1 350 px, marges 6–7 %,
+  espacements multiples de 8 px. Boutons 48–56 px, rayon 6 px ; photos rayon 8–10 px.
+- Transitions 180–250 ms, désactivées avec `prefers-reduced-motion`.
+- À éviter : murs de cartes, néon, robots, cerveaux holographiques, compteurs décoratifs.
+- Pas de texte courant en or clair sur fond blanc.
+
+### Logo
+
+- Une seule famille de logo (décision en attente, voir §8).
+- Mot-symbole toujours `TEVUNOR AI` en capitales, espace avant AI.
+- Sur sombre : symbole et AI en or, TEVUNOR en blanc. Sur clair : TEVUNOR en
+  nuit, symbole et AI en bronze.
+- Zone libre ≥ 1/4 de la hauteur du symbole ; sous 140 px de large, symbole seul
+  avec nom accessible. Ni déformation, ni ombre, ni contour, ni changement de police.
+
+### Icônes
+
+Lucide uniquement, grille 24 px, trait 1,75–2 px. Sens stables :
+FileText (dossier), Search (recherche d'essais), Columns2 (comparaison),
+BookOpenCheck (source), CircleCheck (documenté), CircleHelp (à vérifier),
+Stethoscope (revue humaine), Microscope (recherche), ShieldCheck
+(confidentialité), Users (équipe), Handshake (partenariats), Globe (langue),
+Mail et Copy (contact, copie). Statuts = icône + texte. Icônes décoratives
+masquées aux lecteurs d'écran.
+
+## 5. Architecture technique
+
+- **Astro** (site statique) + **TypeScript strict**, CSS natif à jetons.
+- Textes centralisés : `src/i18n/fr.json`, `src/i18n/en.json` ; aucun texte en
+  dur dans les composants.
+- Configuration centrale `src/config/site.ts` : adresse de contact, mode
+  démonstration, logo, mentions légales.
+- Routes : `/fr/…` et `/en/…` avec slugs traduits ; `/` redirige vers `/fr/`.
+  Le sélecteur de langue conserve la page consultée.
+- JavaScript uniquement en îlots (menu, langue, démo, contact), sans appel réseau.
+- Images via `astro:assets` (AVIF/WebP) ; originaux hors du site servi ; seul le
+  visuel d'ouverture est préchargé.
+- Hébergement visé : Netlify (prévisualisation par PR, production depuis `main`).
+- Hors périmètre : espace patient, connexion, base de données médicales,
+  appel à un service d'IA.
+
+## 6. Conventions de code et Git
+
+- Branches : `feat/…`, `fix/…`, `content/…`, `chore/…` ; PR courtes liées à un
+  ID du backlog (F01…F22).
+- Commits : Conventional Commits, en français (`feat(demo): …`).
+- Fusion en squash ; versions étiquetées (`v0.1.0` = première prévisualisation complète).
+- Composants Astro en PascalCase, fichiers utilitaires en kebab-case.
+- HTML sémantique, un seul `h1` par page, attributs ARIA uniquement si nécessaires.
+
+## 7. Qualité et recette
+
+Une PR n'est prête que si :
+
+- `astro check`, lint et build passent ;
+- la parité des clés FR/EN est complète et les signatures sont exactes ;
+- les tests Playwright passent à 360, 390, 768, 1 024 et 1 440 px : retour à
+  l'accueil, liens directs, menu mobile, bascule FR/EN, démo A/B (A = 1 point à
+  vérifier, B = 2) et réinitialisation, 4 sujets de contact, copie, absence
+  d'envoi réseau ;
+- axe ne relève aucune violation WCAG 2.2 AA ; focus visible ; Échap ferme une
+  modale et rend le focus ; zoom 200 % utilisable ;
+- Lighthouse mobile ≥ 95 (performance, accessibilité, bonnes pratiques, SEO).
+
+## 8. Journal des décisions
+
+| Date | Décision | Statut |
+| --- | --- | --- |
+| 2026-12-09 | Site statique Astro + TypeScript, hébergement Netlify | Proposée |
+| 2026-12-09 | Pages dédiées par rubrique plutôt qu'une page unique | Proposée |
+| 2026-12-09 | Aucune production sans accord écrit de Louis | Actée |
+| 2026-12-09 | Choix du logo : monogramme du kit ou emblème « T + demi-disque » (logo.png) | En attente |
+| 2026-12-09 | Domaine, adresse réelle et mentions légales | En attente |
+| 2026-12-09 | Visibilité du dépôt (public ou privé) | En attente |
