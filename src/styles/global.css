@@ -207,7 +207,7 @@ main:focus { outline: none; }
 .select .icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--ez-encre); }
 .composer__form textarea { resize: vertical; line-height: 1.55; }
 .composer__warning { display: flex; gap: 8px; align-items: center; font-size: 0.9375rem; color: var(--ez-a-verifier); font-weight: 600; }
-.composer__form .btn { justify-self: start; margin-top: 8px; }
+.composer__form .buttons { margin-top: 8px; }
 .composer__feedback { min-height: 1.6em; font-size: 0.9375rem; color: var(--ez-documente); }
 
 /* Statuts */

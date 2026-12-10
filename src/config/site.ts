@@ -5,10 +5,10 @@
 export const site = {
   companyName: 'Ezaria HealthCare System',
   productName: 'EZARIA',
-  /** Adresse fictive : domaine réservé `.example`, aucun envoi possible. */
-  contactEmail: 'contact@ezaria-health.example',
-  /** Tant que `true` : pas de lien mailto, pas d'envoi, mention « adresse fictive » affichée. */
-  demoContact: true,
+  /** Adresse réelle validée par Louis (2026-12-10). */
+  contactEmail: 'contact@ezariahealth.com',
+  /** `true` = adresse fictive : pas de lien mailto, mention « adresse fictive » affichée. */
+  demoContact: false as boolean,
   /** Domaine validé (2026-12-10). */
   url: 'https://ezariahealth.com',
   /** Tant que `true` : noindex sur toutes les pages (prévisualisation, avant accord de mise en ligne). */

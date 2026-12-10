@@ -252,7 +252,7 @@
     "eyebrow": "Contact",
     "title": "Contact the EZARIA team",
     "intro": "For clinical, research or technical enquiries, tell us about your institution, your role and the question you would like to explore. Please include professional information only and leave out personal health information.",
-    "howTo": "This website does not send messages: prepare your text below, then copy it into your email.",
+    "howTo": "Prepare your message below, then open it in your email app or copy it. This website does not transmit any data.",
     "addressLabel": "Address",
     "fictiveNote": "Example address. No email will be sent.",
     "nameLabel": "Name",
@@ -262,6 +262,7 @@
     "draftLabel": "Message",
     "noPatientData": "Do not include any personal health information.",
     "copy": "Copy message",
+    "openMail": "Open in my email app",
     "copied": "Message copied. Paste it into your email.",
     "copyFailed": "Automatic copy did not work. The text is selected: use Ctrl+C or ⌘+C.",
     "topics": {
@@ -306,6 +307,6 @@
   "footer": {
     "rights": "© {year} Ezaria HealthCare System",
     "legal": "Information and privacy",
-    "contactLabel": "Demo contact"
+    "contactLabel": "Contact"
   }
 }

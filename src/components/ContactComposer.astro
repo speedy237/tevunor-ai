@@ -8,13 +8,13 @@ const d = t(lang);
 const topics = Object.entries(d.contact.topics) as [string, { label: string; draft: string }][];
 const drafts = Object.fromEntries(topics.map(([k, v]) => [k, v.draft]));
 ---
-<div class="composer" data-composer data-lang={lang} data-drafts={JSON.stringify(drafts)}
+<div class="composer" data-composer data-email={site.demoContact ? undefined : site.contactEmail} data-lang={lang} data-drafts={JSON.stringify(drafts)}
   data-copied={d.contact.copied} data-copy-failed={d.contact.copyFailed}>
   <div class="composer__address">
     <Icon name="Mail" />
     <div>
       <p class="composer__label">{d.contact.addressLabel}</p>
-      <p class="composer__email">{site.contactEmail}</p>
+      <p class="composer__email">{site.demoContact ? site.contactEmail : <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>}</p>
       {site.demoContact && <p class="composer__note">{d.contact.fictiveNote}</p>}
     </div>
   </div>
@@ -35,7 +35,10 @@ const drafts = Object.fromEntries(topics.map(([k, v]) => [k, v.draft]));
     <label for="draft">{d.contact.draftLabel}</label>
     <textarea id="draft" name="draft" rows="7" maxlength="1600" aria-describedby="draft-warning" data-draft>{topics[0]?.[1].draft}</textarea>
     <p id="draft-warning" class="composer__warning"><Icon name="ShieldCheck" size={18} /> {d.contact.noPatientData}</p>
-    <button type="button" class="btn btn--dark" data-copy><Icon name="Copy" size={18} /> {d.contact.copy}</button>
+    <div class="buttons">
+      {!site.demoContact && <a class="btn btn--primary" href={`mailto:${site.contactEmail}`} data-mailto><Icon name="Mail" size={18} /> {d.contact.openMail}</a>}
+      <button type="button" class="btn btn--dark" data-copy><Icon name="Copy" size={18} /> {d.contact.copy}</button>
+    </div>
     <p class="composer__feedback" role="status" aria-live="polite" data-feedback></p>
   </form>
 </div>

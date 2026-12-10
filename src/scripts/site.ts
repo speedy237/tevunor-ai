@@ -63,6 +63,16 @@ if (composer) {
     const sign = fields.map((f) => f.value.trim()).filter(Boolean);
     return sign.length ? `${draft.value.trim()}\n\n${sign.join('\n')}` : draft.value;
   };
+  const mailto = $<HTMLAnchorElement>('[data-mailto]', composer);
+  const email = composer.dataset.email;
+  const updateMailto = () => {
+    if (!mailto || !email) return;
+    const subject = topic.selectedOptions[0]?.textContent ?? '';
+    mailto.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(compose())}`;
+  };
+  [topic, draft, ...fields].forEach((el) => el.addEventListener('input', updateMailto));
+  topic.addEventListener('change', updateMailto);
+  updateMailto();
   $<HTMLFormElement>('[data-composer-form]', composer)?.addEventListener('submit', (e) => e.preventDefault());
   $<HTMLButtonElement>('[data-copy]', composer)?.addEventListener('click', async () => {
     try {

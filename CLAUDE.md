@@ -66,13 +66,10 @@ Publics : cliniciens, chercheurs, partenaires, incubateurs, investisseurs, press
 - Les photos d'illustration (équipe sur tablette, consultation vocale,
   imagerie) portent la légende « Illustration… ni les fondateurs ni des
   partenaires » et ne sont jamais associées aux fondateurs.
-- Adresse de contact **fictive** tant qu'aucune adresse réelle n'est validée :
-  `contact@ezaria-health.example` (domaine réservé `.example`, définie dans
-  `src/config/site.ts`). Elle est affichée
-  avec la mention
-  « Adresse fictive de démonstration. Aucun message ne sera envoyé. » /
-  « Example address. No email will be sent. » Aucun envoi, aucun `mailto`,
-  aucune transmission réseau tant qu'une adresse réelle n'est pas validée.
+- Adresse de contact **réelle**, validée par Louis le 2026-12-10 :
+  `contact@ezariahealth.com` (définie dans `src/config/site.ts`, `demoContact:
+  false`). Lien `mailto` autorisé ; le site ne transmet aucune donnée : la page
+  Contact prépare un message à ouvrir dans la messagerie ou à copier.
 - Ton humain, précis et sobre ; termes scientifiques expliqués ; pas de
   superlatifs ni de slogans supplémentaires.
 - Aucun mélange de langues : chaque texte, titre, alt, message et état existe
@@ -149,9 +146,8 @@ masquées aux lecteurs d'écran.
   informations.
   Le sélecteur de langue conserve la page consultée.
 - JavaScript uniquement en îlots (menu, contact), sans appel réseau.
-- Contact : aucun formulaire d'envoi tant qu'aucun canal de réception ne
-  fonctionne ; la page compose un message à copier (nom, courriel, établissement,
-  sujet, message).
+- Contact : aucun formulaire d'envoi serveur ; la page compose un message (nom,
+  courriel, établissement, sujet, message) à ouvrir via `mailto` ou à copier.
 - Images via `astro:assets` (AVIF/WebP) ; originaux hors du site servi ; seul le
   visuel d'ouverture est préchargé.
 - Hébergement visé : Netlify (prévisualisation par PR, production depuis `main`).
@@ -176,7 +172,7 @@ Une PR n'est prête que si :
 - les tests Playwright passent à 360, 390, 768, 1 024 et 1 440 px : retour à
   l'accueil, liens directs, menu mobile (jusqu'à 1 180 px), bascule FR/EN,
   ordre des cofondateurs et liens vers l'équipe, figures Parcours et EZARIA,
-  3 sujets de contact, copie, absence d'envoi réseau ;
+  3 sujets de contact, copie, lien messagerie, absence d'envoi réseau ;
 - axe ne relève aucune violation WCAG 2.2 AA ; focus visible ; Échap ferme une
   modale et rend le focus ; zoom 200 % utilisable ;
 - Lighthouse mobile ≥ 95 (performance, accessibilité, bonnes pratiques, SEO).
@@ -199,6 +195,8 @@ Commande unique : `npm run verify` (types, parité FR/EN, build, Playwright + ax
 | 2026-12-09 | Aucune production sans accord écrit de Louis | Actée |
 | 2026-12-10 | Entreprise renommée Ezaria HealthCare System ; le produit reste EZARIA ; abandon de TEVUNOR AI | Actée |
 | 2026-12-10 | Domaine ezariahealth.com acheté par Louis, configuré dans le site | Actée |
-| 2026-12-09 | Adresse de contact réelle et mentions légales | En attente |
+| 2026-12-10 | Adresse de contact réelle : contact@ezariahealth.com | Actée |
+| 2026-12-10 | Mise en production sur ezariahealth.com validée par écrit par Louis | Actée |
+| 2026-12-09 | Mentions légales (éditeur, hébergeur) | En attente |
 | 2026-12-10 | Renommage éventuel du dépôt `tevunor-ai` | En attente |
 | 2026-12-09 | Visibilité du dépôt (public ou privé) | En attente |

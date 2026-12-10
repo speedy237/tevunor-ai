@@ -21,7 +21,7 @@ const switchHref = page === 'notFound' ? href('home', other) : href(page, other)
       <ul>{items.map((key) => <li><a href={href(key, lang)}>{d.nav[key]}</a></li>)}</ul>
     </nav>
     <div class="site-footer__meta">
-      <p><span class="site-footer__label">{d.footer.contactLabel}</span><br /><span>{site.contactEmail}</span><br /><small>{d.contact.fictiveNote}</small></p>
+      <p><span class="site-footer__label">{d.footer.contactLabel}</span><br />{site.demoContact ? <><span>{site.contactEmail}</span><br /><small>{d.contact.fictiveNote}</small></> : <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>}</p>
       <p><a href={switchHref} hreflang={other} lang={other}><Icon name="Globe" size={18} /> {d.nav.switchTo}</a></p>
       <p><a href={href('legal', lang)}><Icon name="ShieldCheck" size={18} /> {d.footer.legal}</a></p>
     </div>

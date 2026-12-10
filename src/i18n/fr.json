@@ -252,7 +252,7 @@
     "eyebrow": "Contact",
     "title": "Contacter l’équipe EZARIA",
     "intro": "Pour une collaboration clinique, scientifique ou technique, présentez votre établissement, votre rôle et la question que vous souhaitez examiner. Merci de réserver votre message aux informations professionnelles et d’en exclure les données de santé personnelles.",
-    "howTo": "Ce site n’envoie aucun message : préparez votre texte ci-dessous, puis copiez-le dans votre messagerie.",
+    "howTo": "Préparez votre message ci-dessous, puis ouvrez-le dans votre messagerie ou copiez-le. Ce site ne transmet aucune donnée.",
     "addressLabel": "Adresse",
     "fictiveNote": "Adresse fictive de démonstration. Aucun message ne sera envoyé.",
     "nameLabel": "Nom",
@@ -262,6 +262,7 @@
     "draftLabel": "Message",
     "noPatientData": "N’incluez aucune donnée de santé personnelle.",
     "copy": "Copier le message",
+    "openMail": "Ouvrir dans ma messagerie",
     "copied": "Message copié. Collez-le dans votre messagerie.",
     "copyFailed": "La copie automatique n’a pas fonctionné. Le texte est sélectionné : utilisez Ctrl+C ou ⌘+C.",
     "topics": {
@@ -306,6 +307,6 @@
   "footer": {
     "rights": "© {year} Ezaria HealthCare System",
     "legal": "Informations et confidentialité",
-    "contactLabel": "Contact de démonstration"
+    "contactLabel": "Contact"
   }
 }

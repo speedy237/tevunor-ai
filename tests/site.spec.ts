@@ -117,12 +117,13 @@ test('partenariats : les trois profils présélectionnent le bon sujet', async (
   await expect(page.locator('[data-draft]')).toHaveValue(/exchange of a result between our systems/);
 });
 
-test('contact : brouillon conservé, copie, aucun envoi ni mailto', async ({ page, context }) => {
+test('contact : adresse réelle, brouillon conservé, copie, lien messagerie', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/fr/contact/');
-  await expect(page.getByText('Adresse fictive de démonstration. Aucun message ne sera envoyé.').first()).toBeVisible();
+  await expect(page.getByText('Adresse fictive de démonstration')).toHaveCount(0);
+  await expect(page.locator('.composer__email')).toHaveText('contact@ezariahealth.com');
   await expect(page.getByText('N’incluez aucune donnée de santé personnelle.')).toBeVisible();
-  expect(await page.locator('a[href^="mailto:"]').count()).toBe(0);
+  await expect(page.locator('a[href^="mailto:"]').first()).toHaveAttribute('href', /^mailto:contact@ezariahealth\.com/);
   await page.locator('[data-topic]').selectOption('research');
   await page.locator('[data-draft]').fill('Brouillon modifié');
   await page.getByLabel('Nom').fill('Dre Exemple');
@@ -138,6 +139,7 @@ test('contact : brouillon conservé, copie, aucun envoi ni mailto', async ({ pag
   await expect(page.locator('[data-feedback]')).not.toBeEmpty();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toBe('Brouillon modifié\n\nDre Exemple\nCentre fictif');
+  await expect(page.locator('[data-mailto]')).toHaveAttribute('href', /subject=.*body=Brouillon%20modifi%C3%A9/);
 });
 
 test('aucune requête vers un service externe', async ({ page }) => {
