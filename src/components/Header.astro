@@ -14,7 +14,7 @@ const switchHref = page === 'notFound' ? href('home', other) : href(page, other)
 <header class={`site-header${page !== "home" ? " is-solid is-always-solid" : ""}`} data-header>
   <div class="wrap site-header__bar">
     <a class="site-header__brand" href={href('home', lang)}>
-      <Logo surface="sombre" size={40} lang={lang} />
+      <Logo surface="sombre" height={44} lang={lang} />
     </a>
     <button class="site-header__burger" type="button" aria-expanded="false" aria-controls="site-menu" data-burger
       data-open-label={d.nav.openMenu} data-close-label={d.nav.closeMenu} aria-label={d.nav.openMenu}>

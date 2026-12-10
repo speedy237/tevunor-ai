@@ -2,13 +2,12 @@
 // Planche de marque interne : non indexée, hors navigation publique.
 import '../styles/tokens.css';
 import '../styles/global.css';
-import Symbol from '../components/Symbol.astro';
-import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 const palette = [
   ['--tevu-nuit', '#021224', 'Bleu nuit'], ['--tevu-encre', '#071E36', 'Encre'], ['--tevu-texte', '#40536A', 'Texte'],
   ['--tevu-or', '#E8C889', 'Or champagne'], ['--tevu-bronze', '#876128', 'Bronze'], ['--tevu-brume', '#EEF4F7', 'Brume'],
   ['--tevu-ligne', '#D1DCE4', 'Ligne'], ['--tevu-documente', '#126454', 'Documenté'], ['--tevu-a-verifier', '#85601E', 'À vérifier'], ['--tevu-focus', '#2892EB', 'Focus'],
+  ['--ez-marine', '#06273A', 'Marine (logo)'], ['--ez-marine-symbole', '#0A3550', 'Marine symbole (logo)'], ['--ez-turquoise', '#14B89A', 'Turquoise (logo)'],
 ];
 const icons = ['FileText', 'Search', 'Columns2', 'BookOpenCheck', 'CircleCheck', 'CircleHelp', 'Stethoscope', 'Microscope', 'ShieldCheck', 'Users', 'Handshake', 'Globe', 'Mail', 'Copy'] as const;
 ---
@@ -23,32 +22,34 @@ const icons = ['FileText', 'Search', 'Columns2', 'BookOpenCheck', 'CircleCheck',
 <body class="brand">
 <main class="wrap">
   <h1>Planche de marque</h1>
-  <p class="lead">Document de travail interne. Les trois pistes de symbole ci-dessous sont des propositions à valider ; la piste A est utilisée provisoirement sur le site.</p>
+  <p class="lead">Document de travail interne. Logo officiel fourni par Louis le 10 décembre 2026, vectorisé (SVG) à partir du fichier d’origine. Fichiers dans <code>public/marque/</code>.</p>
 
-  <h2>Pistes de symbole</h2>
+  <h2>Logo horizontal</h2>
   <div class="concepts">
-    <figure class="concept" id="piste-a">
-      <div class="concept__dark"><Symbol size={96} tone="or" /></div>
-      <div class="concept__light"><Symbol size={96} tone="bronze" /></div>
-      <figcaption><strong>A. Livre ouvert et étoile</strong> (provisoire). Repris du kit : la connaissance médicale et la lumière qui l’éclaire. Sans lettre, il survit au changement de nom.</figcaption>
-    </figure>
-    <figure class="concept" id="piste-b">
-      <div class="concept__dark"><svg width="96" height="96" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 30a20 20 0 0 1 40 0Z" fill="var(--tevu-or)"/><g fill="var(--tevu-blanc)"><rect x="8" y="36" width="48" height="5" rx="1"/><rect x="14" y="45" width="36" height="5" rx="1"/><rect x="20" y="54" width="24" height="5" rx="1"/></g></svg></div>
-      <div class="concept__light"><svg width="96" height="96" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 30a20 20 0 0 1 40 0Z" fill="var(--tevu-bronze)"/><g fill="var(--tevu-nuit)"><rect x="8" y="36" width="48" height="5" rx="1"/><rect x="14" y="45" width="36" height="5" rx="1"/><rect x="20" y="54" width="24" height="5" rx="1"/></g></svg></div>
-      <figcaption><strong>B. Aube sur le dossier.</strong> Un demi-disque or qui se lève au-dessus des lignes d’un dossier. Reprend le demi-disque de l’emblème que tu avais déposé.</figcaption>
-    </figure>
-    <figure class="concept" id="piste-c">
-      <div class="concept__dark"><svg width="96" height="96" viewBox="0 0 64 64" aria-hidden="true"><g fill="var(--tevu-blanc)"><rect x="12" y="12" width="7" height="42"/><rect x="12" y="12" width="28" height="7"/><rect x="12" y="29.5" width="22" height="7"/><rect x="12" y="47" width="28" height="7"/></g><path fill="var(--tevu-or)" d="M50 4c-.5 4.2-1.3 5-5 5.6 3.7.5 4.5 1.3 5 5 .5-3.7 1.3-4.5 5-5-3.7-.6-4.5-1.4-5-5.6Z"/></svg></div>
-      <div class="concept__light"><svg width="96" height="96" viewBox="0 0 64 64" aria-hidden="true"><g fill="var(--tevu-nuit)"><rect x="12" y="12" width="7" height="42"/><rect x="12" y="12" width="28" height="7"/><rect x="12" y="29.5" width="22" height="7"/><rect x="12" y="47" width="28" height="7"/></g><path fill="var(--tevu-bronze)" d="M50 4c-.5 4.2-1.3 5-5 5.6 3.7.5 4.5 1.3 5 5 .5-3.7 1.3-4.5 5-5-3.7-.6-4.5-1.4-5-5.6Z"/></svg></div>
-      <figcaption><strong>C. Monogramme E étoilé.</strong> L’initiale d’Ezaria et d’EZARIA, avec l’étoile de la signature. Le plus lisible en favicon.</figcaption>
-    </figure>
+    <figure class="concept concept--one"><div class="concept__light concept__white"><img src="/marque/logo-horizontal-clair.svg" alt="Logo horizontal sur fond clair" width="332" height="100" /></div><figcaption>Sur clair : symbole marine et turquoise, nom marine.</figcaption></figure>
+    <figure class="concept concept--one"><div class="concept__dark"><img src="/marque/logo-horizontal-sombre.svg" alt="Logo horizontal sur fond sombre" width="332" height="100" /></div><figcaption>Sur sombre : symbole blanc et turquoise, nom blanc. Utilisé dans l’en-tête et le pied de page.</figcaption></figure>
   </div>
 
-  <h2>Logo horizontal (piste A)</h2>
+  <h2>Logo vertical</h2>
   <div class="concepts">
-    <div class="concept__dark concept__wide"><Logo surface="sombre" size={56} /></div>
-    <div class="concept__light concept__wide"><Logo surface="clair" size={56} /></div>
+    <figure class="concept concept--one"><div class="concept__light concept__white"><img src="/marque/logo-vertical-clair.svg" alt="Logo vertical sur fond clair" width="188" height="160" /></div></figure>
+    <figure class="concept concept--one"><div class="concept__dark concept__marine"><img src="/marque/logo-vertical-sombre.svg" alt="Logo vertical sur fond sombre" width="188" height="160" /></div></figure>
   </div>
+
+  <h2>Symbole et icône d’application</h2>
+  <div class="concepts">
+    <figure class="concept concept--one"><div class="concept__light concept__white"><img src="/marque/symbole-clair.svg" alt="Symbole sur fond clair" width="91" height="100" /></div></figure>
+    <figure class="concept concept--one"><div class="concept__dark"><img src="/marque/symbole-sombre.svg" alt="Symbole sur fond sombre" width="91" height="100" /></div></figure>
+    <figure class="concept concept--one"><div class="concept__light"><img src="/marque/icone-app.svg" alt="Icône d’application" width="100" height="100" /></div><figcaption>Favicon, icône d’écran d’accueil.</figcaption></figure>
+  </div>
+
+  <h2>Monochrome</h2>
+  <div class="concepts">
+    <figure class="concept concept--one"><div class="concept__light concept__white"><img src="/marque/logo-mono-noir.svg" alt="Logo monochrome noir" width="332" height="100" /></div></figure>
+    <figure class="concept concept--one"><div class="concept__dark"><img src="/marque/logo-mono-blanc.svg" alt="Logo monochrome blanc" width="332" height="100" /></div></figure>
+  </div>
+
+  <p>Règles : zone libre d’au moins un quart de la hauteur du symbole ; sous 140 px de large, symbole seul ; ni déformation, ni ombre, ni contour.</p>
 
   <h2>Palette</h2>
   <ul class="swatches">
@@ -73,7 +74,10 @@ const icons = ['FileText', 'Search', 'Columns2', 'BookOpenCheck', 'CircleCheck',
   .concept__dark, .concept__light { display: grid; place-items: center; padding: 32px; border-radius: var(--tevu-rayon-photo); }
   .concept__dark { background: var(--tevu-nuit); }
   .concept__light { background: var(--tevu-brume); }
-  .concept__wide { padding: 40px; }
+  .concept--one { grid-template-columns: 1fr; }
+  .concept__white { background: var(--tevu-blanc); border: 1px solid var(--tevu-ligne); }
+  .concept__marine { background: var(--ez-marine); }
+  .concept img { max-width: 100%; height: auto; }
   .swatches, .icons { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin-bottom: 48px; }
   .swatches span { display: block; height: 64px; border-radius: var(--tevu-rayon); border: 1px solid var(--tevu-ligne); margin-bottom: 8px; }
   .swatches strong, .swatches code { display: block; font-size: 0.875rem; }

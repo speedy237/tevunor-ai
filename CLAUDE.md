@@ -101,12 +101,15 @@ Aucune couleur en dur hors de ce fichier.
 
 ### Logo
 
-- Une seule famille de logo. Un logo Ezaria HealthCare System reste à créer : les pistes fournies
-  portent l'ancien nom (voir §8).
-- Mot-symbole de l'entreprise : `Ezaria HealthCare System` (graphie et
-  déclinaisons couleur à définir avec le nouveau logo).
-- Sur sombre : symbole en or, mot-symbole en blanc. Sur clair : mot-symbole en
-  nuit, symbole en bronze.
+- Logo officiel fourni par Louis le 2026-12-10 : symbole « E » en trois vagues
+  (deux marine, une turquoise) et mot-symbole « Ezaria / HealthCare System ».
+  Fichiers vectoriels dans `public/marque/` (horizontal, vertical, symbole,
+  icône d'application, monochromes noir et blanc) ; composant `Logo.astro`.
+- Couleurs du logo : marine #06273A (nom), marine #0A3550 (symbole),
+  turquoise #14B89A (jetons `--ez-*`). La charte du site reste nuit + or
+  tant que Louis n'a pas décidé de la faire évoluer.
+- Sur sombre : symbole blanc et turquoise, nom en blanc. Sur clair : symbole
+  marine et turquoise, nom marine. Monochrome : la vague centrale disparaît.
 - Zone libre ≥ 1/4 de la hauteur du symbole ; sous 140 px de large, symbole seul
   avec nom accessible. Ni déformation, ni ombre, ni contour, ni changement de police.
 
@@ -169,10 +172,10 @@ Commande unique : `npm run verify` (types, parité FR/EN, build, Playwright + ax
 | --- | --- | --- |
 | 2026-12-10 | Plan validé par Louis : site statique Astro + TypeScript, hébergement Netlify | Actée |
 | 2026-12-10 | Pages dédiées par rubrique plutôt qu'une page unique | Actée |
-| 2026-12-10 | Symbole provisoire « livre ouvert et étoile » (piste A, `/brand/`) en attendant le logo définitif | Provisoire |
+| 2026-12-10 | Logo officiel de Louis intégré (remplace les pistes A/B/C) | Actée |
+| 2026-12-10 | Évolution de la charte vers marine + turquoise du logo | En attente |
 | 2026-12-09 | Aucune production sans accord écrit de Louis | Actée |
 | 2026-12-10 | Entreprise renommée Ezaria HealthCare System ; le produit reste EZARIA ; abandon de TEVUNOR AI | Actée |
-| 2026-12-10 | Nouveau logo Ezaria HealthCare System à créer (les pistes fournies portent l'ancien nom) | En attente |
 | 2026-12-10 | Domaine ezariahealth.com acheté par Louis, configuré dans le site | Actée |
 | 2026-12-09 | Adresse de contact réelle et mentions légales | En attente |
 | 2026-12-10 | Renommage éventuel du dépôt `tevunor-ai` | En attente |

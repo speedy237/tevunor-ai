@@ -134,7 +134,8 @@ test('aucune requête vers un service externe', async ({ page }) => {
 test('la photo des cliniciens n’apparaît jamais sur la page équipe', async ({ page }) => {
   for (const path of ['/fr/equipe/', '/en/team/']) {
     await page.goto(path);
-    expect(await page.locator('img').count()).toBe(0);
+    expect(await page.locator('main img').count()).toBe(0);
+    expect(await page.locator('img[src*="research"]').count()).toBe(0);
   }
 });
 
