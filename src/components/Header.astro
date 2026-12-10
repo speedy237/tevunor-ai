@@ -30,7 +30,7 @@ const switchHref = page === 'notFound' ? href('home', other) : href(page, other)
         <a class="lang-switch" href={switchHref} hreflang={other} lang={other} data-lang-switch>
           <Icon name="Globe" size={18} /><span>{other.toUpperCase()}</span><span class="visually-hidden"> — {d.nav.switchLabel}</span>
         </a>
-        <a class="btn btn--gold btn--small" href={href('contact', lang)} aria-current={current === 'contact' ? 'page' : undefined}>{d.nav.contact}</a>
+        <a class="btn btn--primary btn--small" href={href('contact', lang)} aria-current={current === 'contact' ? 'page' : undefined}>{d.nav.contact}</a>
       </div>
     </nav>
   </div>

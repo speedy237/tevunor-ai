@@ -1,33 +1,31 @@
-/* Charte Ezaria HealthCare System : seule source des couleurs du site. */
+/* Charte Ezaria HealthCare System : seule source des couleurs du site.
+   Palette du logo officiel (décision de Louis, 2026-12-10) : marine + turquoise. */
 :root {
-  --tevu-nuit: #021224;
-  --tevu-encre: #071e36;
-  --tevu-texte: #40536a;
-  --tevu-or: #e8c889;
-  --tevu-bronze: #876128;
-  --tevu-blanc: #ffffff;
-  --tevu-brume: #eef4f7;
-  --tevu-ligne: #d1dce4;
-  --tevu-documente: #126454;
-  --tevu-a-verifier: #85601e;
-  --tevu-focus: #2892eb;
-  /* Couleurs du logo officiel (référence ; la charte du site reste nuit + or tant que Louis n’a pas tranché) */
-  --ez-marine: #06273a;
-  --ez-marine-symbole: #0a3550;
+  --ez-nuit: #06273a;
+  --ez-encre: #06273a;
+  --ez-texte: #40536a;
   --ez-turquoise: #14b89a;
-  --tevu-focus-sombre: #7cc0ff;
-  --tevu-cta: linear-gradient(110deg, #f1d59f, #e2bb74);
-  --tevu-cta-hover: linear-gradient(110deg, #f6e0b5, #e8c584);
-  --tevu-nuit-voile: rgb(2 18 36 / 0.92);
-  --tevu-blanc-doux: rgb(255 255 255 / 0.78);
-  --tevu-blanc-ligne: rgb(255 255 255 / 0.16);
+  --ez-turquoise-fonce: #0a7563;
+  --ez-marine-symbole: #0a3550;
+  --ez-blanc: #ffffff;
+  --ez-brume: #eef4f7;
+  --ez-ligne: #d1dce4;
+  --ez-documente: #126454;
+  --ez-a-verifier: #85601e;
+  --ez-focus: #2892eb;
+  --ez-focus-sombre: #7cc0ff;
+  --ez-cta: linear-gradient(110deg, #3fd9bb, #14b89a);
+  --ez-cta-hover: linear-gradient(110deg, #6be3cb, #2fd0b0);
+  --ez-nuit-voile: rgb(6 39 58 / 0.92);
+  --ez-blanc-doux: rgb(255 255 255 / 0.78);
+  --ez-blanc-ligne: rgb(255 255 255 / 0.16);
 
-  --tevu-titres: 'Times New Roman', Times, serif;
-  --tevu-corps: 'Segoe UI', system-ui, Arial, sans-serif;
-  --tevu-largeur: 1350px;
-  --tevu-marge: clamp(20px, 6.5vw, 88px);
-  --tevu-rayon: 6px;
-  --tevu-rayon-photo: 10px;
-  --tevu-espace: 8px;
-  --tevu-duree: 200ms;
+  --ez-titres: 'Times New Roman', Times, serif;
+  --ez-corps: 'Segoe UI', system-ui, Arial, sans-serif;
+  --ez-largeur: 1350px;
+  --ez-marge: clamp(20px, 6.5vw, 88px);
+  --ez-rayon: 6px;
+  --ez-rayon-photo: 10px;
+  --ez-espace: 8px;
+  --ez-duree: 200ms;
 }

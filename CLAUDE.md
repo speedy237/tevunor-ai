@@ -74,20 +74,24 @@ Publics : cliniciens, chercheurs, partenaires, incubateurs, investisseurs, press
 Source des valeurs : `src/styles/tokens.css` (repris de `marque/charte.css`).
 Aucune couleur en dur hors de ce fichier.
 
+Palette du logo officiel (décision de Louis, 2026-12-10 : marine + turquoise ;
+l'or de l'ancienne charte est abandonné).
+
 | Jeton | Valeur | Usage |
 | --- | --- | --- |
-| `--tevu-nuit` | #021224 | Fond principal, ouverture, navigation, pied de page |
-| `--tevu-encre` | #071E36 | Titres sur clair, texte sur bouton doré |
-| `--tevu-texte` | #40536A | Paragraphes sur blanc |
-| `--tevu-or` | #E8C889 | Symbole, accents et détails **sur fond nuit uniquement** |
-| `--tevu-bronze` | #876128 | Accents et intertitres sur fond clair |
-| `--tevu-blanc` | #FFFFFF | Surfaces, texte sur nuit |
-| `--tevu-brume` | #EEF4F7 | Sections secondaires |
-| `--tevu-ligne` | #D1DCE4 | Séparateurs, bordures |
-| `--tevu-documente` | #126454 | Statut « Documenté » |
-| `--tevu-a-verifier` | #85601E | Statut « À vérifier » |
-| `--tevu-focus` | #2892EB | Indicateur de focus |
-| `--tevu-cta` | linear-gradient(110deg, #F1D59F, #E2BB74) | Bouton principal, texte nuit |
+| `--ez-nuit` | #06273A | Fond principal (marine du logo), ouverture, navigation, pied de page |
+| `--ez-encre` | #06273A | Titres sur clair, texte sur bouton turquoise |
+| `--ez-texte` | #40536A | Paragraphes sur blanc |
+| `--ez-turquoise` | #14B89A | Symbole, accents et détails **sur fond marine uniquement** |
+| `--ez-turquoise-fonce` | #0A7563 | Accents et intertitres sur fond clair (≥ 4,5:1) |
+| `--ez-marine-symbole` | #0A3550 | Marine du symbole (fichiers du logo) |
+| `--ez-blanc` | #FFFFFF | Surfaces, texte sur marine |
+| `--ez-brume` | #EEF4F7 | Sections secondaires |
+| `--ez-ligne` | #D1DCE4 | Séparateurs, bordures |
+| `--ez-documente` | #126454 | Statut « Documenté » |
+| `--ez-a-verifier` | #85601E | Statut « À vérifier » |
+| `--ez-focus` | #2892EB | Indicateur de focus |
+| `--ez-cta` | linear-gradient(110deg, #3FD9BB, #14B89A) | Bouton principal, texte marine |
 
 - Titres : `'Times New Roman', Times, serif`, graisse normale, interlignage ~1,06.
 - Interface : `'Segoe UI', system-ui, Arial, sans-serif`, corps 17–20 px,
@@ -97,7 +101,7 @@ Aucune couleur en dur hors de ce fichier.
   espacements multiples de 8 px. Boutons 48–56 px, rayon 6 px ; photos rayon 8–10 px.
 - Transitions 180–250 ms, désactivées avec `prefers-reduced-motion`.
 - À éviter : murs de cartes, néon, robots, cerveaux holographiques, compteurs décoratifs.
-- Pas de texte courant en or clair sur fond blanc.
+- Pas de texte en turquoise clair (#14B89A) sur fond blanc : utiliser `--ez-turquoise-fonce`.
 
 ### Logo
 
@@ -106,8 +110,7 @@ Aucune couleur en dur hors de ce fichier.
   Fichiers vectoriels dans `public/marque/` (horizontal, vertical, symbole,
   icône d'application, monochromes noir et blanc) ; composant `Logo.astro`.
 - Couleurs du logo : marine #06273A (nom), marine #0A3550 (symbole),
-  turquoise #14B89A (jetons `--ez-*`). La charte du site reste nuit + or
-  tant que Louis n'a pas décidé de la faire évoluer.
+  turquoise #14B89A ; ce sont aussi les couleurs du site.
 - Sur sombre : symbole blanc et turquoise, nom en blanc. Sur clair : symbole
   marine et turquoise, nom marine. Monochrome : la vague centrale disparaît.
 - Zone libre ≥ 1/4 de la hauteur du symbole ; sous 140 px de large, symbole seul
@@ -173,7 +176,7 @@ Commande unique : `npm run verify` (types, parité FR/EN, build, Playwright + ax
 | 2026-12-10 | Plan validé par Louis : site statique Astro + TypeScript, hébergement Netlify | Actée |
 | 2026-12-10 | Pages dédiées par rubrique plutôt qu'une page unique | Actée |
 | 2026-12-10 | Logo officiel de Louis intégré (remplace les pistes A/B/C) | Actée |
-| 2026-12-10 | Évolution de la charte vers marine + turquoise du logo | En attente |
+| 2026-12-10 | Charte du site alignée sur le logo : marine + turquoise, abandon de l'or | Actée |
 | 2026-12-09 | Aucune production sans accord écrit de Louis | Actée |
 | 2026-12-10 | Entreprise renommée Ezaria HealthCare System ; le produit reste EZARIA ; abandon de TEVUNOR AI | Actée |
 | 2026-12-10 | Domaine ezariahealth.com acheté par Louis, configuré dans le site | Actée |

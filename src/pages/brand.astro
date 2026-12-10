@@ -4,10 +4,9 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 const palette = [
-  ['--tevu-nuit', '#021224', 'Bleu nuit'], ['--tevu-encre', '#071E36', 'Encre'], ['--tevu-texte', '#40536A', 'Texte'],
-  ['--tevu-or', '#E8C889', 'Or champagne'], ['--tevu-bronze', '#876128', 'Bronze'], ['--tevu-brume', '#EEF4F7', 'Brume'],
-  ['--tevu-ligne', '#D1DCE4', 'Ligne'], ['--tevu-documente', '#126454', 'Documenté'], ['--tevu-a-verifier', '#85601E', 'À vérifier'], ['--tevu-focus', '#2892EB', 'Focus'],
-  ['--ez-marine', '#06273A', 'Marine (logo)'], ['--ez-marine-symbole', '#0A3550', 'Marine symbole (logo)'], ['--ez-turquoise', '#14B89A', 'Turquoise (logo)'],
+  ['--ez-nuit', '#06273A', 'Marine (fond, titres)'], ['--ez-turquoise', '#14B89A', 'Turquoise (accents sur marine)'], ['--ez-turquoise-fonce', '#0A7563', 'Turquoise foncé (accents sur clair)'],
+  ['--ez-marine-symbole', '#0A3550', 'Marine du symbole'], ['--ez-texte', '#40536A', 'Texte'], ['--ez-brume', '#EEF4F7', 'Brume'],
+  ['--ez-ligne', '#D1DCE4', 'Ligne'], ['--ez-documente', '#126454', 'Documenté'], ['--ez-a-verifier', '#85601E', 'À vérifier'], ['--ez-focus', '#2892EB', 'Focus'],
 ];
 const icons = ['FileText', 'Search', 'Columns2', 'BookOpenCheck', 'CircleCheck', 'CircleHelp', 'Stethoscope', 'Microscope', 'ShieldCheck', 'Users', 'Handshake', 'Globe', 'Mail', 'Copy'] as const;
 ---
@@ -33,7 +32,7 @@ const icons = ['FileText', 'Search', 'Columns2', 'BookOpenCheck', 'CircleCheck',
   <h2>Logo vertical</h2>
   <div class="concepts">
     <figure class="concept concept--one"><div class="concept__light concept__white"><img src="/marque/logo-vertical-clair.svg" alt="Logo vertical sur fond clair" width="188" height="160" /></div></figure>
-    <figure class="concept concept--one"><div class="concept__dark concept__marine"><img src="/marque/logo-vertical-sombre.svg" alt="Logo vertical sur fond sombre" width="188" height="160" /></div></figure>
+    <figure class="concept concept--one"><div class="concept__dark"><img src="/marque/logo-vertical-sombre.svg" alt="Logo vertical sur fond sombre" width="188" height="160" /></div></figure>
   </div>
 
   <h2>Symbole et icône d’application</h2>
@@ -64,26 +63,25 @@ const icons = ['FileText', 'Search', 'Columns2', 'BookOpenCheck', 'CircleCheck',
   <ul class="icons">{icons.map((n) => <li><Icon name={n} size={28} /><span>{n}</span></li>)}</ul>
 
   <h2>Boutons</h2>
-  <div class="buttons"><span class="btn btn--gold">Principal</span><span class="btn btn--dark">Sombre</span><span class="btn btn--outline">Contour</span></div>
+  <div class="buttons"><span class="btn btn--primary">Principal</span><span class="btn btn--dark">Sombre</span><span class="btn btn--outline">Contour</span></div>
 </main>
 <style>
-  .brand main { padding: 64px var(--tevu-marge); }
+  .brand main { padding: 64px var(--ez-marge); }
   .concepts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 48px; }
   .concept { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .concept figcaption { grid-column: 1 / -1; font-size: 0.9375rem; }
-  .concept__dark, .concept__light { display: grid; place-items: center; padding: 32px; border-radius: var(--tevu-rayon-photo); }
-  .concept__dark { background: var(--tevu-nuit); }
-  .concept__light { background: var(--tevu-brume); }
+  .concept__dark, .concept__light { display: grid; place-items: center; padding: 32px; border-radius: var(--ez-rayon-photo); }
+  .concept__dark { background: var(--ez-nuit); }
+  .concept__light { background: var(--ez-brume); }
   .concept--one { grid-template-columns: 1fr; }
-  .concept__white { background: var(--tevu-blanc); border: 1px solid var(--tevu-ligne); }
-  .concept__marine { background: var(--ez-marine); }
+  .concept__white { background: var(--ez-blanc); border: 1px solid var(--ez-ligne); }
   .concept img { max-width: 100%; height: auto; }
   .swatches, .icons { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin-bottom: 48px; }
-  .swatches span { display: block; height: 64px; border-radius: var(--tevu-rayon); border: 1px solid var(--tevu-ligne); margin-bottom: 8px; }
+  .swatches span { display: block; height: 64px; border-radius: var(--ez-rayon); border: 1px solid var(--ez-ligne); margin-bottom: 8px; }
   .swatches strong, .swatches code { display: block; font-size: 0.875rem; }
-  .icons li { display: flex; gap: 12px; align-items: center; font-size: 0.875rem; color: var(--tevu-encre); }
-  .type-title { font-family: var(--tevu-titres); font-size: 3rem; line-height: 1.06; color: var(--tevu-encre); }
-  .type-title em { color: var(--tevu-bronze); }
+  .icons li { display: flex; gap: 12px; align-items: center; font-size: 0.875rem; color: var(--ez-encre); }
+  .type-title { font-family: var(--ez-titres); font-size: 3rem; line-height: 1.06; color: var(--ez-encre); }
+  .type-title em { color: var(--ez-turquoise-fonce); }
 </style>
 </body>
 </html>
