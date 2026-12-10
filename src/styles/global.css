@@ -145,7 +145,7 @@ main:focus { outline: none; }
 .split { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; align-items: center; }
 .split__text { grid-column: span 6; }
 .split__media { grid-column: span 6; margin: 0; }
-.split__media img { border-radius: var(--ez-rayon-photo); width: 100%; }
+.split__media img { border-radius: var(--ez-rayon-photo); width: 100%; height: auto; }
 .split__media figcaption { font-size: 0.875rem; margin-top: 8px; }
 @media (max-width: 960px) { .split__text, .split__media { grid-column: 1 / -1; } }
 
@@ -221,7 +221,12 @@ main:focus { outline: none; }
 .feature h2 { font-size: 1.75rem; display: flex; gap: 12px; align-items: flex-start; }
 .feature h2 .icon { color: var(--ez-turquoise-fonce); margin-top: 4px; flex: none; }
 .feature--research { grid-column: 1 / -1; }
-.feature--research > p { max-width: 62ch; }
+.feature--surgery { grid-column: 1 / -1; }
+.feature--research .feature__text > p, .feature--surgery .feature__text > p { max-width: 62ch; }
+.feature--imaging { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.feature__media { margin: 0; }
+.feature__media img { width: 100%; height: auto; border-radius: var(--ez-rayon-photo); }
+.feature__media figcaption { font-size: 0.875rem; margin-top: 8px; }
 
 /* Figure : critères d'une étude */
 .study { margin: 32px 0 0; background: var(--ez-blanc); border: 1px solid var(--ez-ligne); border-radius: var(--ez-rayon-photo); padding: clamp(20px, 4vw, 40px); }
@@ -248,7 +253,8 @@ main:focus { outline: none; }
 .timeline .timeline__note { color: var(--ez-blanc-doux); }
 .timeline__cta { margin-top: 40px; }
 @media (max-width: 960px) {
-  .features, .entries--three { grid-template-columns: 1fr; }
+  .features, .entries--three, .feature--imaging { grid-template-columns: 1fr; }
+  .feature--imaging { gap: 24px; }
 }
 @media (max-width: 760px) {
   .timeline__list { grid-template-columns: 1fr; gap: 0; }

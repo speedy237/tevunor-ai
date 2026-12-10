@@ -1,5 +1,7 @@
 ---
+import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
+import imagerie from '../../assets/imagerie.jpg';
 import StudyReview from '../StudyReview.astro';
 import { t, href, type Locale } from '../../i18n';
 interface Props { lang: Locale }
@@ -18,8 +20,16 @@ const icons = { results: 'FileText', voice: 'Mic', research: 'Columns2', imaging
     <ul class="features">
       {d.ezaria.features.map((f) => (
         <li class={`feature feature--${f.id}`} id={f.id}>
-          <h2><Icon name={icons[f.id as keyof typeof icons] ?? 'FileText'} size={24} /> {f.title}</h2>
-          <p>{f.text}</p>
+          <div class="feature__text">
+            <h2><Icon name={icons[f.id as keyof typeof icons] ?? 'FileText'} size={24} /> {f.title}</h2>
+            <p>{f.text}</p>
+          </div>
+          {f.id === 'imaging' && (
+            <figure class="feature__media">
+              <Picture src={imagerie} formats={['avif', 'webp']} widths={[480, 720, 1000, 1400]} sizes="(max-width: 960px) 100vw, 50vw" alt={d.ezaria.imagingPhotoAlt} loading="lazy" />
+              <figcaption>{d.common.photoCaption}</figcaption>
+            </figure>
+          )}
           {f.id === 'research' && <StudyReview lang={lang} />}
         </li>
       ))}

@@ -63,8 +63,9 @@ Publics : cliniciens, chercheurs, partenaires, incubateurs, investisseurs, press
   MLOps et plateforme. Initiales RN, GK, JY. Noms, diplômes et fonctions sur
   l'accueil ; contribution de chacun sur la page Équipe. Aucun faux portrait
   ni parcours inventé.
-- La photo des cliniciens (research) n'est jamais associée aux fondateurs ni
-  présentée comme des partenaires réels.
+- Les photos d'illustration (équipe sur tablette, consultation vocale,
+  imagerie) portent la légende « Illustration… ni les fondateurs ni des
+  partenaires » et ne sont jamais associées aux fondateurs.
 - Adresse de contact **fictive** tant qu'aucune adresse réelle n'est validée :
   `contact@ezaria-health.example` (domaine réservé `.example`, définie dans
   `src/config/site.ts`). Elle est affichée
@@ -194,7 +195,7 @@ Commande unique : `npm run verify` (types, parité FR/EN, build, Playwright + ax
 | 2026-12-10 | Charte du site alignée sur le logo : marine + turquoise, abandon de l'or | Actée |
 | 2026-12-10 | Contenu v2 de Louis intégré (8 pages, figures, ordre des cofondateurs) ; démo A/B retirée | Actée |
 | 2026-12-10 | Texte au présent avec mention discrète « en conception » | Actée |
-| 2026-12-10 | Trois photos du contenu v2 à fournir par Louis | En attente |
+| 2026-12-10 | Trois photos de Louis intégrées (accueil, consultation vocale, imagerie) ; photo « research » du kit retirée | Actée |
 | 2026-12-09 | Aucune production sans accord écrit de Louis | Actée |
 | 2026-12-10 | Entreprise renommée Ezaria HealthCare System ; le produit reste EZARIA ; abandon de TEVUNOR AI | Actée |
 | 2026-12-10 | Domaine ezariahealth.com acheté par Louis, configuré dans le site | Actée |

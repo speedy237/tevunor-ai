@@ -2,7 +2,8 @@
 import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
 import helix from '../../assets/helix.jpg';
-import research from '../../assets/research.jpg';
+import equipeTablette from '../../assets/equipe-tablette.jpg';
+import consultation from '../../assets/consultation-vocale.jpg';
 import { t, href, type Locale } from '../../i18n';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -33,18 +34,24 @@ const h = d.home;
       <p><a class="link-arrow" href={href('workflow', lang)}>{h.ctaWorkflow} <Icon name="ArrowRight" size={18} /></a></p>
     </div>
     <figure class="split__media">
-      <Picture src={research} formats={['avif', 'webp']} widths={[480, 720, 1000]} sizes="(max-width: 960px) 100vw, 45vw" alt={h.recordPhotoAlt} loading="lazy" />
+      <Picture src={equipeTablette} formats={['avif', 'webp']} widths={[480, 720, 1000]} sizes="(max-width: 960px) 100vw, 45vw" alt={h.recordPhotoAlt} loading="lazy" />
       <figcaption>{d.common.photoCaption}</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="section section--mist">
-  <div class="wrap narrow">
-    <p class="eyebrow"><Icon name="Mic" size={18} /> EZARIA</p>
-    <h2>{h.voiceTitle}</h2>
-    <p>{h.voiceText}</p>
-    <p><a class="link-arrow" href={href('ezaria', lang)}>{h.ctaPrimary} <Icon name="ArrowRight" size={18} /></a></p>
+  <div class="wrap split">
+    <figure class="split__media">
+      <Picture src={consultation} formats={['avif', 'webp']} widths={[480, 720, 1000, 1400]} sizes="(max-width: 960px) 100vw, 45vw" alt={h.voicePhotoAlt} loading="lazy" />
+      <figcaption>{d.common.photoCaption}</figcaption>
+    </figure>
+    <div class="split__text">
+      <p class="eyebrow"><Icon name="Mic" size={18} /> EZARIA</p>
+      <h2>{h.voiceTitle}</h2>
+      <p>{h.voiceText}</p>
+      <p><a class="link-arrow" href={href('ezaria', lang)}>{h.ctaPrimary} <Icon name="ArrowRight" size={18} /></a></p>
+    </div>
   </div>
 </section>
 
