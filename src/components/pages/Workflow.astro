@@ -1,6 +1,7 @@
 ---
 import Icon from '../Icon.astro';
-import { t, href, type Locale } from '../../i18n';
+import NextStep from '../NextStep.astro';
+import { t, type Locale } from '../../i18n';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const d = t(lang);
@@ -11,6 +12,7 @@ const icons = ['FileText', 'Stethoscope', 'Users'] as const;
   <div class="wrap narrow">
     <p class="eyebrow eyebrow--light">{w.eyebrow}</p>
     <h1>{w.title}</h1>
+    <p class="lead">{w.lead}</p>
   </div>
 </section>
 <section class="section">
@@ -41,6 +43,6 @@ const icons = ['FileText', 'Stethoscope', 'Users'] as const;
       </ol>
       <figcaption class="timeline__note"><Icon name="CircleHelp" size={18} /> {w.timeline.note}</figcaption>
     </figure>
-    <p class="timeline__cta"><a class="btn btn--dark" href={href('approach', lang)}>{w.approachLink}</a></p>
   </div>
 </section>
+<NextStep lang={lang} from="workflow" />

@@ -78,7 +78,49 @@
     "teamTitle": "Founding team",
     "teamLink": "Meet the team",
     "partnersTitle": "Work with Ezaria HealthCare System",
-    "partnersLink": "Discuss a collaboration"
+    "partnersLink": "Discuss a collaboration",
+    "sources": {
+      "title": "What EZARIA brings together",
+      "items": [
+        {
+          "icon": "Users",
+          "title": "Care team notes",
+          "text": "Notes from consultations, tumour boards and handovers."
+        },
+        {
+          "icon": "Microscope",
+          "title": "Lab results",
+          "text": "Each measurement with its unit, date and version."
+        },
+        {
+          "icon": "ScanLine",
+          "title": "Imaging",
+          "text": "MRI, PET/CT, X-ray and ultrasound reports."
+        },
+        {
+          "icon": "BookOpenCheck",
+          "title": "Medical literature",
+          "text": "Publications and clinical trials, with the population studied."
+        }
+      ]
+    },
+    "safeguards": {
+      "title": "What stays with the care team",
+      "items": [
+        {
+          "title": "The source stays visible.",
+          "text": "The report, its date and the relevant passage come with every finding."
+        },
+        {
+          "title": "Gaps stay visible.",
+          "text": "Conflicting evidence and missing information are flagged, never filled in."
+        },
+        {
+          "title": "Clinicians decide.",
+          "text": "Clinicians review their notes, radiologists sign their interpretation and the study team confirms eligibility."
+        }
+      ]
+    }
   },
   "ezaria": {
     "eyebrow": "EZARIA",
@@ -138,7 +180,8 @@
       "note": "Illustrative criteria: they do not refer to any published study, and the record is fictional."
     },
     "imagingPhotoAlt": "Two clinicians review breast images on a monitor.",
-    "workflowLink": "Explore the oncology workflow"
+    "lead": "Five uses, from consultation to postoperative follow-up. At every step, the source stays visible and the decision stays with the care team.",
+    "indexLabel": "On this page"
   },
   "workflow": {
     "eyebrow": "Oncology workflow",
@@ -178,7 +221,7 @@
       ],
       "note": "Illustrative scenario: institutions, times and report are fictional."
     },
-    "approachLink": "Explore our approach"
+    "lead": "One pathology addendum, three moments in care: what the team looks for, what it finds and who follows up."
   },
   "approach": {
     "eyebrow": "Our approach",
@@ -246,7 +289,8 @@
         "text": "Work through the exchange of a result between systems, from its initial release to a correction and acknowledgement by the receiving team."
       }
     ],
-    "entryAction": "Discuss a collaboration"
+    "entryAction": "Discuss a collaboration",
+    "lead": "Three ways to work together, depending on the question your team brings."
   },
   "contact": {
     "eyebrow": "Contact",
@@ -308,5 +352,28 @@
     "rights": "© {year} Ezaria HealthCare System",
     "legal": "Information and privacy",
     "contactLabel": "Contact"
+  },
+  "next": {
+    "label": "Next",
+    "ezaria": {
+      "title": "Follow a result between appointments.",
+      "link": "Explore the oncology workflow"
+    },
+    "workflow": {
+      "title": "Why every finding keeps its source.",
+      "link": "Explore our approach"
+    },
+    "approach": {
+      "title": "The people behind EZARIA.",
+      "link": "Meet the team"
+    },
+    "team": {
+      "title": "Work with Ezaria HealthCare System.",
+      "link": "Discuss a collaboration"
+    },
+    "partners": {
+      "title": "Tell us about your institution and your question.",
+      "link": "Contact the EZARIA team"
+    }
   }
 }

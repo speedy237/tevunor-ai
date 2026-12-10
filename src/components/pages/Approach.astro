@@ -1,4 +1,5 @@
 ---
+import NextStep from '../NextStep.astro';
 import Icon from '../Icon.astro';
 import { t, type Locale } from '../../i18n';
 interface Props { lang: Locale }
@@ -25,3 +26,4 @@ const icons = ['Network', 'Microscope'] as const;
     </ul>
   </div>
 </section>
+<NextStep lang={lang} from="approach" />

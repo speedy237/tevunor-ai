@@ -1,4 +1,5 @@
 ---
+import NextStep from '../NextStep.astro';
 import { t, type Locale } from '../../i18n';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -27,3 +28,4 @@ const d = t(lang);
     </ul>
   </div>
 </section>
+<NextStep lang={lang} from="team" />

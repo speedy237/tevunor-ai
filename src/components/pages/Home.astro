@@ -9,6 +9,7 @@ interface Props { lang: Locale }
 const { lang } = Astro.props;
 const d = t(lang);
 const h = d.home;
+const safeIcons = ['BookOpenCheck', 'CircleHelp', 'Stethoscope'] as const;
 ---
 <section class="hero">
   <Picture class="hero__img" pictureAttributes={{ class: "hero__art" }} src={helix} formats={['avif', 'webp']} widths={[800, 1200, 1600, 1942]}
@@ -22,6 +23,21 @@ const h = d.home;
       <a class="btn btn--outline-light" href={href('workflow', lang)}><Icon name="Route" size={20} /> {h.ctaWorkflow}</a>
     </div>
     <p class="pill">{d.common.inDevelopment}</p>
+  </div>
+</section>
+
+<section class="section sources" aria-labelledby="sources-title">
+  <div class="wrap">
+    <h2 id="sources-title" class="sources__title">{h.sources.title}</h2>
+    <ul class="sources__list">
+      {h.sources.items.map((it) => (
+        <li class="sources__item">
+          <Icon name={it.icon as 'Users'} size={28} />
+          <h3>{it.title}</h3>
+          <p>{it.text}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
@@ -52,6 +68,21 @@ const h = d.home;
       <p>{h.voiceText}</p>
       <p><a class="link-arrow" href={href('ezaria', lang)}>{h.ctaPrimary} <Icon name="ArrowRight" size={18} /></a></p>
     </div>
+  </div>
+</section>
+
+<section class="section safeguards" aria-labelledby="safeguards-title">
+  <div class="wrap">
+    <h2 id="safeguards-title">{h.safeguards.title}</h2>
+    <ol class="safeguards__list">
+      {h.safeguards.items.map((it, i) => (
+        <li class="safeguards__item">
+          <Icon name={safeIcons[i] ?? 'BookOpenCheck'} size={28} />
+          <h3>{it.title}</h3>
+          <p>{it.text}</p>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 

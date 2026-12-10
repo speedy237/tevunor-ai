@@ -3,7 +3,8 @@ import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
 import imagerie from '../../assets/imagerie.jpg';
 import StudyReview from '../StudyReview.astro';
-import { t, href, type Locale } from '../../i18n';
+import NextStep from '../NextStep.astro';
+import { t, type Locale } from '../../i18n';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const d = t(lang);
@@ -13,6 +14,10 @@ const icons = { results: 'FileText', voice: 'Mic', research: 'Columns2', imaging
   <div class="wrap narrow">
     <p class="eyebrow eyebrow--light">{d.ezaria.eyebrow}</p>
     <h1>{d.ezaria.title}</h1>
+    <p class="lead">{d.ezaria.lead}</p>
+    <nav class="page-index" aria-label={d.ezaria.indexLabel}>
+      <ul>{d.ezaria.features.map((f) => <li><a href={`#${f.id}`}>{f.title.replace(/\.$/, '')}</a></li>)}</ul>
+    </nav>
   </div>
 </section>
 <section class="section">
@@ -34,6 +39,6 @@ const icons = { results: 'FileText', voice: 'Mic', research: 'Columns2', imaging
         </li>
       ))}
     </ul>
-    <p><a class="btn btn--dark" href={href('workflow', lang)}><Icon name="Route" size={20} /> {d.ezaria.workflowLink}</a></p>
   </div>
 </section>
+<NextStep lang={lang} from="ezaria" />

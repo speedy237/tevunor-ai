@@ -78,7 +78,49 @@
     "teamTitle": "L’équipe fondatrice",
     "teamLink": "Découvrir l’équipe",
     "partnersTitle": "Travailler avec Ezaria HealthCare System",
-    "partnersLink": "Discuter d’une collaboration"
+    "partnersLink": "Discuter d’une collaboration",
+    "sources": {
+      "title": "Ce qu’EZARIA rapproche",
+      "items": [
+        {
+          "icon": "Users",
+          "title": "Les observations de l’équipe",
+          "text": "Notes de consultation, de concertation et de relève."
+        },
+        {
+          "icon": "Microscope",
+          "title": "Les résultats biologiques",
+          "text": "Chaque mesure avec son unité, sa date et sa version."
+        },
+        {
+          "icon": "ScanLine",
+          "title": "L’imagerie",
+          "text": "Comptes rendus d’IRM, de TEP-TDM, de radiographie et d’échographie."
+        },
+        {
+          "icon": "BookOpenCheck",
+          "title": "La littérature médicale",
+          "text": "Publications et essais cliniques, avec la population étudiée."
+        }
+      ]
+    },
+    "safeguards": {
+      "title": "Ce qui reste entre les mains de l’équipe",
+      "items": [
+        {
+          "title": "La source reste visible.",
+          "text": "Le compte rendu, sa date et le passage concerné accompagnent chaque élément."
+        },
+        {
+          "title": "Ce qui manque reste identifiable.",
+          "text": "Contradictions et données manquantes sont signalées, jamais comblées."
+        },
+        {
+          "title": "Le professionnel décide.",
+          "text": "Le soignant relit ses notes, le radiologue signe son avis, l’équipe investigatrice confirme l’admissibilité."
+        }
+      ]
+    }
   },
   "ezaria": {
     "eyebrow": "EZARIA",
@@ -138,7 +180,8 @@
       "note": "Critères illustratifs : ils ne désignent aucune étude publiée et le dossier est fictif."
     },
     "imagingPhotoAlt": "Deux professionnelles examinent des images mammaires sur un moniteur.",
-    "workflowLink": "Explorer le parcours en oncologie"
+    "lead": "Cinq usages, de la consultation au suivi après l’intervention. À chaque étape, la source reste visible et la décision revient à l’équipe.",
+    "indexLabel": "Sur cette page"
   },
   "workflow": {
     "eyebrow": "Parcours en oncologie",
@@ -178,7 +221,7 @@
       ],
       "note": "Scénario illustratif : établissements, horaires et rapport sont fictifs."
     },
-    "approachLink": "Découvrir notre approche"
+    "lead": "Un complément de biopsie, trois moments du parcours : ce que l’équipe cherche, ce qu’elle retrouve et qui assure le suivi."
   },
   "approach": {
     "eyebrow": "Notre approche",
@@ -246,7 +289,8 @@
         "text": "Examinez avec nous la transmission d’un résultat entre systèmes, depuis son émission jusqu’à sa correction et sa prise en compte."
       }
     ],
-    "entryAction": "Discuter d’une collaboration"
+    "entryAction": "Discuter d’une collaboration",
+    "lead": "Trois façons de travailler ensemble, selon la question que porte votre équipe."
   },
   "contact": {
     "eyebrow": "Contact",
@@ -308,5 +352,28 @@
     "rights": "© {year} Ezaria HealthCare System",
     "legal": "Informations et confidentialité",
     "contactLabel": "Contact"
+  },
+  "next": {
+    "label": "Étape suivante",
+    "ezaria": {
+      "title": "Suivre un résultat entre deux consultations.",
+      "link": "Explorer le parcours en oncologie"
+    },
+    "workflow": {
+      "title": "Pourquoi chaque information garde sa source.",
+      "link": "Découvrir notre approche"
+    },
+    "approach": {
+      "title": "Les personnes derrière EZARIA.",
+      "link": "Découvrir l’équipe"
+    },
+    "team": {
+      "title": "Travailler avec Ezaria HealthCare System.",
+      "link": "Discuter d’une collaboration"
+    },
+    "partners": {
+      "title": "Présentez votre établissement et votre question.",
+      "link": "Contacter l’équipe EZARIA"
+    }
   }
 }
