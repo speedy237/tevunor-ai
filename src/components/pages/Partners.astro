@@ -1,0 +1,31 @@
+---
+import Icon from '../Icon.astro';
+import { t, href, type Locale } from '../../i18n';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const d = t(lang);
+const icons = { clinical: 'Stethoscope', research: 'Microscope', invest: 'Handshake', press: 'Newspaper' } as const;
+const param = lang === 'fr' ? 'sujet' : 'topic';
+---
+<section class="page-hero">
+  <div class="wrap narrow">
+    <p class="eyebrow eyebrow--light">{d.partners.eyebrow}</p>
+    <h1>{d.partners.title}</h1>
+    <p class="lead">{d.partners.text}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <ul class="entries">
+      {d.partners.entries.map((e) => (
+        <li class="entry">
+          <h2><Icon name={icons[e.topic as keyof typeof icons] ?? 'Handshake'} size={24} /> {e.title}</h2>
+          <p>{e.text}</p>
+          <a class="link-arrow" href={href('contact', lang, `?${param}=${e.topic}`)} data-topic-link={e.topic}>
+            {d.partners.entryAction}<span class="visually-hidden"> : {e.title}</span> <Icon name="ArrowRight" size={18} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

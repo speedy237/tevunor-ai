@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import { t, format, type Locale } from '../i18n';
+
+interface Props { lang: Locale; headingLevel?: 'h1' | 'h2'; idPrefix?: string }
+const { lang, headingLevel = 'h2', idPrefix = 'demo' } = Astro.props;
+const d = t(lang);
+const Heading = headingLevel;
+const protocols = { a: d.demo.protocols.a, b: d.demo.protocols.b } as const;
+const count = (k: 'a' | 'b') => protocols[k].filter((c) => c.status === 'toCheck').length;
+const label = (n: number) => format(n === 1 ? d.demo.openPoints.one : d.demo.openPoints.other, { n });
+---
+<div class="demo" data-demo>
+  <p class="demo__banner"><Icon name="CircleHelp" size={18} /> {d.common.simulation}</p>
+  <p class="eyebrow">{d.demo.eyebrow}</p>
+  <Heading id={`${idPrefix}-title`} class="demo__title">{d.demo.title}</Heading>
+  <div class="demo__grid">
+    <section class="demo__record" aria-labelledby={`${idPrefix}-record`}>
+      <h3 id={`${idPrefix}-record`}><Icon name="FileText" size={20} /> {d.demo.recordTitle}</h3>
+      <ul>{d.demo.record.map((line) => <li>{line}</li>)}</ul>
+    </section>
+    <section class="demo__protocol" aria-labelledby={`${idPrefix}-criteria`}>
+      <fieldset class="demo__switch">
+        <legend>{d.demo.protocolLabel}</legend>
+        <label><input type="radio" name={`${idPrefix}-protocol`} value="a" checked data-protocol-input /> <span>{d.demo.protocolA}</span></label>
+        <label><input type="radio" name={`${idPrefix}-protocol`} value="b" data-protocol-input /> <span>{d.demo.protocolB}</span></label>
+      </fieldset>
+      <h3 id={`${idPrefix}-criteria`}><Icon name="Columns2" size={20} /> {d.demo.criteriaTitle}</h3>
+      {(['a', 'b'] as const).map((key) => (
+        <div class="demo__panel" data-protocol={key} hidden={key !== 'a'}>
+          <p class="demo__count" aria-live="polite" data-open-count={count(key)}>
+            <Icon name="CircleHelp" size={18} /> <strong>{label(count(key))}</strong>
+            <span class="visually-hidden"> — {key === 'a' ? d.demo.protocolA : d.demo.protocolB}</span>
+          </p>
+          <ul class="criteria">
+            {protocols[key].map((c) => (
+              <li class={`criterion criterion--${c.status}`}>
+                <details>
+                  <summary>
+                    <span class="criterion__name">{c.criterion}</span>
+                    <span class={`status status--${c.status}`}>
+                      <Icon name={c.status === 'documented' ? 'CircleCheck' : 'CircleHelp'} size={18} />
+                      {c.status === 'documented' ? d.common.documented : d.common.toCheck}
+                    </span>
+                    <span class="criterion__source"><Icon name="BookOpenCheck" size={16} /> {c.source}</span>
+                  </summary>
+                  <p class="criterion__detail">{c.detail}</p>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <button type="button" class="btn btn--outline" data-demo-reset><Icon name="RotateCcw" size={18} /> {d.demo.reset}</button>
+    </section>
+  </div>
+  <p class="demo__disclaimer"><Icon name="Stethoscope" size={18} /> {d.demo.disclaimer}</p>
+</div>

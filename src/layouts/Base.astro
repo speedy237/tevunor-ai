@@ -1,0 +1,59 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import DemoDialog from '../components/DemoDialog.astro';
+import { site } from '../config/site';
+import { t, href, otherLocale, type Locale, type PageKey } from '../i18n';
+import ogImage from '../assets/og-fr.jpg';
+import ogImageEn from '../assets/og-en.jpg';
+import helix from '../assets/helix.jpg';
+import { getImage } from 'astro:assets';
+
+interface Props { lang: Locale; page: PageKey | 'notFound' }
+const { lang, page } = Astro.props;
+const d = t(lang);
+const meta = d.meta[page];
+const other = otherLocale(lang);
+const og = lang === 'fr' ? ogImage : ogImageEn;
+// Seul le visuel d'ouverture est préchargé.
+const heroPreload = page === 'home' ? await getImage({ src: helix, format: 'avif', widths: [800, 1200, 1600, 1942], sizes: '(max-width: 760px) 100vw, 70vw' }) : null;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    {site.preview && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#021224" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {page !== 'notFound' && <link rel="alternate" hreflang={lang} href={href(page, lang)} />}
+    {page !== 'notFound' && <link rel="alternate" hreflang={other} href={href(page, other)} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:image" content={og.src} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {heroPreload && <link rel="preload" as="image" type="image/avif" imagesrcset={heroPreload.srcSet.attribute} imagesizes="(max-width: 760px) 100vw, 70vw" fetchpriority="high" />}
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">{d.nav.skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} page={page} />
+    {page !== 'demo' && <DemoDialog lang={lang} />}
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

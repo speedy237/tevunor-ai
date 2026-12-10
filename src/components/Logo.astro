@@ -1,0 +1,25 @@
+---
+import Symbol from './Symbol.astro';
+interface Props { surface?: 'sombre' | 'clair'; size?: number; lang?: 'fr' | 'en' }
+const { surface = 'sombre', size = 44, lang } = Astro.props;
+const homeSuffix = lang === 'en' ? ', home' : lang === 'fr' ? ', accueil' : '';
+---
+<span class={`logo logo--${surface}`}>
+  <Symbol size={size} tone={surface === 'sombre' ? 'or' : 'bronze'} />
+  <span class="logo__words">
+    <span class="logo__name">EZARIA</span>
+    <span class="logo__sub">HealthCare System</span>
+  </span>
+  {homeSuffix && <span class="visually-hidden">{homeSuffix}</span>}
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo__words { display: flex; flex-direction: column; line-height: 1; }
+  .logo__name { font-family: var(--tevu-titres); font-size: 1.5rem; letter-spacing: 0.14em; }
+  .logo__sub { font-family: var(--tevu-corps); font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 5px; }
+  .logo--sombre .logo__name { color: var(--tevu-blanc); }
+  .logo--sombre .logo__sub { color: var(--tevu-or); }
+  .logo--clair .logo__name { color: var(--tevu-nuit); }
+  .logo--clair .logo__sub { color: var(--tevu-bronze); }
+  
+</style>

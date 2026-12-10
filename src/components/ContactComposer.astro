@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+import { t, type Locale } from '../i18n';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const d = t(lang);
+const topics = Object.entries(d.contact.topics) as [string, { label: string; draft: string }][];
+const drafts = Object.fromEntries(topics.map(([k, v]) => [k, v.draft]));
+---
+<div class="composer" data-composer data-lang={lang} data-drafts={JSON.stringify(drafts)}
+  data-copied={d.contact.copied} data-copy-failed={d.contact.copyFailed}>
+  <div class="composer__address">
+    <Icon name="Mail" />
+    <div>
+      <p class="composer__label">{d.contact.addressLabel}</p>
+      <p class="composer__email">{site.contactEmail}</p>
+      {site.demoContact && <p class="composer__note">{d.contact.fictiveNote}</p>}
+    </div>
+  </div>
+  <form class="composer__form" data-composer-form novalidate>
+    <label for="topic">{d.contact.topicLabel}</label>
+    <div class="select">
+      <select id="topic" name="topic" data-topic>
+        {topics.map(([key, v]) => <option value={key}>{v.label}</option>)}
+      </select>
+      <Icon name="ChevronDown" size={20} />
+    </div>
+    <label for="draft">{d.contact.draftLabel}</label>
+    <textarea id="draft" name="draft" rows="7" maxlength="1600" aria-describedby="draft-warning" data-draft>{topics[0]?.[1].draft}</textarea>
+    <p id="draft-warning" class="composer__warning"><Icon name="ShieldCheck" size={18} /> {d.contact.noPatientData}</p>
+    <button type="button" class="btn btn--dark" data-copy><Icon name="Copy" size={18} /> {d.contact.copy}</button>
+    <p class="composer__feedback" role="status" aria-live="polite" data-feedback></p>
+  </form>
+</div>

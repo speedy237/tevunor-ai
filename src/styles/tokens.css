@@ -1,0 +1,29 @@
+/* Charte Ezaria HealthCare System : seule source des couleurs du site. */
+:root {
+  --tevu-nuit: #021224;
+  --tevu-encre: #071e36;
+  --tevu-texte: #40536a;
+  --tevu-or: #e8c889;
+  --tevu-bronze: #876128;
+  --tevu-blanc: #ffffff;
+  --tevu-brume: #eef4f7;
+  --tevu-ligne: #d1dce4;
+  --tevu-documente: #126454;
+  --tevu-a-verifier: #85601e;
+  --tevu-focus: #2892eb;
+  --tevu-focus-sombre: #7cc0ff;
+  --tevu-cta: linear-gradient(110deg, #f1d59f, #e2bb74);
+  --tevu-cta-hover: linear-gradient(110deg, #f6e0b5, #e8c584);
+  --tevu-nuit-voile: rgb(2 18 36 / 0.92);
+  --tevu-blanc-doux: rgb(255 255 255 / 0.78);
+  --tevu-blanc-ligne: rgb(255 255 255 / 0.16);
+
+  --tevu-titres: 'Times New Roman', Times, serif;
+  --tevu-corps: 'Segoe UI', system-ui, Arial, sans-serif;
+  --tevu-largeur: 1350px;
+  --tevu-marge: clamp(20px, 6.5vw, 88px);
+  --tevu-rayon: 6px;
+  --tevu-rayon-photo: 10px;
+  --tevu-espace: 8px;
+  --tevu-duree: 200ms;
+}

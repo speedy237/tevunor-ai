@@ -1,0 +1,26 @@
+---
+import { site } from '../../config/site';
+import { t, type Locale } from '../../i18n';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const d = t(lang);
+const fields = (Object.keys(d.legal.fields) as (keyof typeof site.legal)[]).filter((k) => site.legal[k]);
+---
+<section class="page-hero">
+  <div class="wrap narrow">
+    <p class="eyebrow eyebrow--light">{d.legal.eyebrow}</p>
+    <h1>{d.legal.title}</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap narrow prose">
+    <h2>{d.legal.projectTitle}</h2>
+    <p>{d.legal.projectText}</p>
+    <h2>{d.legal.dataTitle}</h2>
+    <p>{d.legal.dataText}</p>
+    <h2>{d.legal.publisherTitle}</h2>
+    {fields.length === 0 ? <p>{d.legal.publisherPending}</p> : (
+      <dl>{fields.map((k) => <><dt>{d.legal.fields[k]}</dt><dd>{site.legal[k]}</dd></>)}</dl>
+    )}
+  </div>
+</section>

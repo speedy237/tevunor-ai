@@ -54,9 +54,9 @@ Publics : cliniciens, chercheurs, partenaires, incubateurs, investisseurs, press
   ni parcours inventé ; champs vides masqués.
 - La photo des cliniciens (research) n'est jamais associée aux fondateurs ni
   présentée comme des partenaires réels.
-- Adresse de contact **fictive** tant qu'aucune adresse réelle n'est validée
-  (celle du brief, `contact@tevunor-ai.ca`, porte l'ancien nom et sera remplacée
-  par une adresse fictive en ezaria ou par l'adresse réelle). Elle est affichée
+- Adresse de contact **fictive** tant qu'aucune adresse réelle n'est validée :
+  `contact@ezaria-health.example` (domaine réservé `.example`, définie dans
+  `src/config/site.ts`). Elle est affichée
   avec la mention
   « Adresse fictive de démonstration. Aucun message ne sera envoyé. » /
   « Example address. No email will be sent. » Aucun envoi, aucun `mailto`,
@@ -155,13 +155,18 @@ Une PR n'est prête que si :
 - axe ne relève aucune violation WCAG 2.2 AA ; focus visible ; Échap ferme une
   modale et rend le focus ; zoom 200 % utilisable ;
 - Lighthouse mobile ≥ 95 (performance, accessibilité, bonnes pratiques, SEO).
+  Tant que le site est en prévisualisation, le score SEO reste bas par
+  construction (`noindex`, hreflang sans domaine) : c'est attendu.
+
+Commande unique : `npm run verify` (types, parité FR/EN, build, Playwright + axe).
 
 ## 8. Journal des décisions
 
 | Date | Décision | Statut |
 | --- | --- | --- |
-| 2026-12-09 | Site statique Astro + TypeScript, hébergement Netlify | Proposée |
-| 2026-12-09 | Pages dédiées par rubrique plutôt qu'une page unique | Proposée |
+| 2026-12-10 | Plan validé par Louis : site statique Astro + TypeScript, hébergement Netlify | Actée |
+| 2026-12-10 | Pages dédiées par rubrique plutôt qu'une page unique | Actée |
+| 2026-12-10 | Symbole provisoire « livre ouvert et étoile » (piste A, `/brand/`) en attendant le logo définitif | Provisoire |
 | 2026-12-09 | Aucune production sans accord écrit de Louis | Actée |
 | 2026-12-10 | Entreprise renommée Ezaria HealthCare System ; le produit reste EZARIA ; abandon de TEVUNOR AI | Actée |
 | 2026-12-10 | Nouveau logo Ezaria HealthCare System à créer (les pistes fournies portent l'ancien nom) | En attente |

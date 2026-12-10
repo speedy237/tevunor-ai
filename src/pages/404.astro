@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, href } from '../i18n';
+const d = t('fr');
+const e = t('en');
+---
+<Base lang="fr" page="notFound">
+  <section class="page-hero page-hero--plain">
+    <div class="wrap narrow">
+      <h1>{d.notFound.title}</h1>
+      <p class="lead">{d.notFound.text}</p>
+      <p><a class="btn btn--gold" href={href('home', 'fr')}>{d.notFound.back}</a></p>
+      <div lang="en" class="not-found-en">
+        <p class="h2-like">{e.notFound.title}</p>
+        <p>{e.notFound.text}</p>
+        <p><a class="btn btn--outline-light" href={href('home', 'en')}>{e.notFound.back}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
