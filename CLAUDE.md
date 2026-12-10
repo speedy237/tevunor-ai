@@ -29,8 +29,11 @@ Publics : cliniciens, chercheurs, partenaires, incubateurs, investisseurs, press
    request avec CI verte.
 3. **Le dépôt est public** : jamais de secret, de lien privé de travail, de nom
    de fichier de travail, ni de donnée personnelle non validée.
-4. **Prévisualisations hors indexation** (`noindex`) et sans URL canonique
-   tant que le domaine n'est pas validé.
+4. **Prévisualisations hors indexation** (`noindex` via `preview: true` dans
+   `src/config/site.ts`, en-tête `X-Robots-Tag` dans `netlify.toml` et
+   `robots.txt`) tant que Louis n'a pas autorisé par écrit la mise en ligne.
+   Domaine validé : **https://ezariahealth.com** (URL canoniques, hreflang
+   absolus et sitemap générés à partir de ce domaine).
 
 ## 3. Règles de contenu (crédibilité scientifique)
 
@@ -156,7 +159,7 @@ Une PR n'est prête que si :
   modale et rend le focus ; zoom 200 % utilisable ;
 - Lighthouse mobile ≥ 95 (performance, accessibilité, bonnes pratiques, SEO).
   Tant que le site est en prévisualisation, le score SEO reste bas par
-  construction (`noindex`, hreflang sans domaine) : c'est attendu.
+  construction (`noindex`) : c'est attendu.
 
 Commande unique : `npm run verify` (types, parité FR/EN, build, Playwright + axe).
 
@@ -170,6 +173,7 @@ Commande unique : `npm run verify` (types, parité FR/EN, build, Playwright + ax
 | 2026-12-09 | Aucune production sans accord écrit de Louis | Actée |
 | 2026-12-10 | Entreprise renommée Ezaria HealthCare System ; le produit reste EZARIA ; abandon de TEVUNOR AI | Actée |
 | 2026-12-10 | Nouveau logo Ezaria HealthCare System à créer (les pistes fournies portent l'ancien nom) | En attente |
-| 2026-12-09 | Domaine (ezaria.ca et ezaria.fr libres ; ezaria.com pris ; ezariahealth et ezariahealthcare à vérifier), adresse réelle et mentions légales | En attente |
+| 2026-12-10 | Domaine ezariahealth.com acheté par Louis, configuré dans le site | Actée |
+| 2026-12-09 | Adresse de contact réelle et mentions légales | En attente |
 | 2026-12-10 | Renommage éventuel du dépôt `tevunor-ai` | En attente |
 | 2026-12-09 | Visibilité du dépôt (public ou privé) | En attente |

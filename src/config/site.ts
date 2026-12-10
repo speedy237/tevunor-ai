@@ -9,7 +9,9 @@ export const site = {
   contactEmail: 'contact@ezaria-health.example',
   /** Tant que `true` : pas de lien mailto, pas d'envoi, mention « adresse fictive » affichée. */
   demoContact: true,
-  /** Tant que `true` : noindex sur toutes les pages, pas d'URL canonique. */
+  /** Domaine validé (2026-12-10). */
+  url: 'https://ezariahealth.com',
+  /** Tant que `true` : noindex sur toutes les pages (prévisualisation, avant accord de mise en ligne). */
   preview: true,
   year: 2026,
   /** Mentions légales : champs vides = masqués sur la page Informations. */

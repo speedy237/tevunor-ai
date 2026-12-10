@@ -20,7 +20,7 @@ test('liens directs : chaque rubrique répond avec un titre, une description et 
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.{40,}/);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
     await expect(page.locator('h1')).toHaveCount(1);
-    expect(await page.locator('link[rel="canonical"]').count()).toBe(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://ezariahealth.com${path}`);
   }
 });
 

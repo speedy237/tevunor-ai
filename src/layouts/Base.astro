@@ -17,6 +17,8 @@ const d = t(lang);
 const meta = d.meta[page];
 const other = otherLocale(lang);
 const og = lang === 'fr' ? ogImage : ogImageEn;
+const abs = (path: string) => new URL(path, site.url).href;
+const canonical = page !== 'notFound' ? abs(href(page, lang)) : null;
 // Seul le visuel d'ouverture est préchargé.
 const heroPreload = page === 'home' ? await getImage({ src: helix, format: 'avif', widths: [800, 1200, 1600, 1942], sizes: '(max-width: 760px) 100vw, 70vw' }) : null;
 ---
@@ -32,12 +34,16 @@ const heroPreload = page === 'home' ? await getImage({ src: helix, format: 'avif
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {page !== 'notFound' && <link rel="alternate" hreflang={lang} href={href(page, lang)} />}
-    {page !== 'notFound' && <link rel="alternate" hreflang={other} href={href(page, other)} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {page !== 'notFound' && <link rel="alternate" hreflang={lang} href={abs(href(page as Exclude<typeof page, 'notFound'>, lang))} />}
+    {page !== 'notFound' && <link rel="alternate" hreflang={other} href={abs(href(page as Exclude<typeof page, 'notFound'>, other))} />}
+    {page !== 'notFound' && <link rel="alternate" hreflang="x-default" href={abs(href(page as Exclude<typeof page, 'notFound'>, 'fr'))} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={meta.title} />
     <meta property="og:description" content={meta.description} />
-    <meta property="og:image" content={og.src} />
+    <meta property="og:image" content={abs(og.src)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />

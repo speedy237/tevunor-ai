@@ -12,6 +12,7 @@
     "verify": "npm run check && npm run build && npm test"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.14",
     "lucide-static": "^1.89.0"
   },
