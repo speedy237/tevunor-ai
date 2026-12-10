@@ -1,5 +1,5 @@
-# Prévisualisation : exploration bloquée tant que la mise en ligne n'est pas autorisée.
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /brand/
 
 Sitemap: https://ezariahealth.com/sitemap-index.xml
