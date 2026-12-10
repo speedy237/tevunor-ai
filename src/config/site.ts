@@ -11,8 +11,8 @@ export const site = {
   demoContact: false as boolean,
   /** Domaine validé (2026-12-10). */
   url: 'https://ezariahealth.com',
-  /** Tant que `true` : noindex sur toutes les pages (prévisualisation, avant accord de mise en ligne). */
-  preview: true,
+  /** `true` = noindex sur toutes les pages. Passé à `false` le 2026-12-10 : mise en ligne validée par écrit par Louis. */
+  preview: false as boolean,
   year: 2026,
   /** Mentions légales : champs vides = masqués sur la page Informations. */
   legal: {
