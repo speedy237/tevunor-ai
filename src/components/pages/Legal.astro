@@ -1,6 +1,7 @@
 ---
 import { site } from '../../config/site';
-import { t, type Locale } from '../../i18n';
+import Icon from '../Icon.astro';
+import { t, href, type Locale } from '../../i18n';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const d = t(lang);
@@ -14,8 +15,9 @@ const fields = (Object.keys(d.legal.fields) as (keyof typeof site.legal)[]).filt
 </section>
 <section class="section">
   <div class="wrap narrow prose">
-    <h2>{d.legal.projectTitle}</h2>
-    <p>{d.legal.projectText}</p>
+    <p>{d.legal.text}</p>
+    <p>{d.legal.statusText}</p>
+    <p><a class="link-arrow" href={href('contact', lang)}>{d.legal.contactLink} <Icon name="ArrowRight" size={18} /></a></p>
     <h2>{d.legal.dataTitle}</h2>
     <p>{d.legal.dataText}</p>
     <h2>{d.legal.publisherTitle}</h2>

@@ -29,45 +29,7 @@ document.addEventListener('keydown', (e) => {
     burger.focus();
   }
 });
-window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => e.matches && setMenu(false));
-
-/* Démonstration */
-function initDemo(root: HTMLElement) {
-  const inputs = $$<HTMLInputElement>('[data-protocol-input]', root);
-  const panels = $$<HTMLElement>('[data-protocol]', root);
-  const show = (key: string) => {
-    panels.forEach((p) => (p.hidden = p.dataset.protocol !== key));
-    inputs.forEach((i) => (i.checked = i.value === key));
-  };
-  inputs.forEach((i) => i.addEventListener('change', () => i.checked && show(i.value)));
-  $<HTMLButtonElement>('[data-demo-reset]', root)?.addEventListener('click', () => {
-    $$<HTMLDetailsElement>('details', root).forEach((det) => (det.open = false));
-    show('a');
-    inputs[0]?.focus();
-  });
-}
-$$<HTMLElement>('[data-demo]').forEach(initDemo);
-
-/* Fenêtre de démonstration : ouverte depuis chaque bouton, fermée par Échap, focus rendu */
-const dialog = $<HTMLDialogElement>('[data-demo-dialog]');
-let demoOpener: HTMLElement | null = null;
-if (dialog) {
-  $$<HTMLAnchorElement>('[data-demo-open]').forEach((link) =>
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      demoOpener = link;
-      dialog.showModal();
-      $<HTMLElement>('.demo__title', dialog)?.setAttribute('tabindex', '-1');
-      $<HTMLElement>('.demo__title', dialog)?.focus();
-    }),
-  );
-  $<HTMLButtonElement>('[data-dialog-close]', dialog)?.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
-  dialog.addEventListener('close', () => {
-    demoOpener?.focus();
-    demoOpener = null;
-  });
-}
+window.matchMedia('(min-width: 1181px)').addEventListener('change', (e) => e.matches && setMenu(false));
 
 /* Composition d'un message de contact, sans envoi */
 const composer = $<HTMLElement>('[data-composer]');
@@ -91,11 +53,21 @@ if (composer) {
   draft.addEventListener('input', () => {
     try { sessionStorage.setItem(key(topic.value), draft.value); } catch { /* stockage indisponible */ }
   });
+  const fields = $$<HTMLInputElement>('[data-field]', composer);
+  fields.forEach((f) => {
+    const k = `ezaria-field-${f.dataset.field}`;
+    try { f.value = sessionStorage.getItem(k) ?? ''; } catch { /* stockage indisponible */ }
+    f.addEventListener('input', () => { try { sessionStorage.setItem(k, f.value); } catch { /* stockage indisponible */ } });
+  });
+  const compose = () => {
+    const sign = fields.map((f) => f.value.trim()).filter(Boolean);
+    return sign.length ? `${draft.value.trim()}\n\n${sign.join('\n')}` : draft.value;
+  };
   $<HTMLFormElement>('[data-composer-form]', composer)?.addEventListener('submit', (e) => e.preventDefault());
   $<HTMLButtonElement>('[data-copy]', composer)?.addEventListener('click', async () => {
     try {
       if (!navigator.clipboard) throw new Error('clipboard');
-      await navigator.clipboard.writeText(draft.value);
+      await navigator.clipboard.writeText(compose());
       feedback.textContent = composer.dataset.copied ?? '';
     } catch {
       draft.focus();

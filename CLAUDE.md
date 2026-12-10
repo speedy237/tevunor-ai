@@ -43,18 +43,26 @@ Publics : cliniciens, chercheurs, partenaires, incubateurs, investisseurs, press
 - Toujours distinguer l'entreprise **Ezaria HealthCare System** du produit
   **EZARIA** : le contexte doit lever toute ambiguïté. « EZARIA » seul
   désigne toujours le produit.
-- EZARIA est **en conception**. Ne jamais écrire que le produit traite ou guérit,
-  pose un diagnostic, prescrit, détermine l'éligibilité à un essai ou remplace
-  un professionnel.
+- Corpus de référence : contenu v2 de Louis (2026-12-10), qui décrit EZARIA et
+  ses usages **au présent**. EZARIA reste **en conception** : une mention
+  discrète est conservée (pastille « Projet en conception » de l'accueil et du
+  pied de page, phrase dans Informations), décision de Louis du 2026-12-10.
+  Ne jamais écrire que le produit traite ou guérit, pose un diagnostic,
+  prescrit, détermine l'éligibilité à un essai ou remplace un professionnel.
 - Ne rien inventer : ni chiffres d'impact, résultats, témoignages, clients,
   hôpitaux partenaires, financement, siège, intégration hospitalière,
   incubateur, certification ou conformité réglementaire.
-- Contenus fictifs réservés à la démonstration (dossier, protocoles A/B,
-  messages d'exemple), toujours signalés comme tels.
-- Cofondateurs, dans cet ordre et avec le même poids visuel :
-  Gael Kamdem, PhD — Cofondateur · Raissa Nzouadjeu, MSc — Cofondatrice ·
-  Jordan Yiyueme, MSc — Cofondateur. Initiales GK, RN, JY. Aucun faux portrait
-  ni parcours inventé ; champs vides masqués.
+- Contenus fictifs (tableau des critères d'une étude, chronologie du rapport
+  corrigé, messages d'exemple) toujours signalés comme illustratifs.
+- Photos : uniquement des fichiers déposés dans le projet. Ne jamais publier
+  de lien privé (bibliothèque ChatGPT ou autre).
+- Cofondateurs, dans cet ordre (FR et EN) et avec le même poids visuel :
+  Raissa Nzouadjeu, MSc — Cofondatrice · Scientifique en biologie ·
+  Gael Kamdem, PhD — Cofondateur · Chercheur en IA générative et ingénieur R&D ·
+  Jordan Yiyueme, MSc — Cofondateur · Ingénieur en apprentissage automatique,
+  MLOps et plateforme. Initiales RN, GK, JY. Noms, diplômes et fonctions sur
+  l'accueil ; contribution de chacun sur la page Équipe. Aucun faux portrait
+  ni parcours inventé.
 - La photo des cliniciens (research) n'est jamais associée aux fondateurs ni
   présentée comme des partenaires réels.
 - Adresse de contact **fictive** tant qu'aucune adresse réelle n'est validée :
@@ -123,7 +131,8 @@ FileText (dossier), Search (recherche d'essais), Columns2 (comparaison),
 BookOpenCheck (source), CircleCheck (documenté), CircleHelp (à vérifier),
 Stethoscope (revue humaine), Microscope (recherche), ShieldCheck
 (confidentialité), Users (équipe), Handshake (partenariats), Globe (langue),
-Mail et Copy (contact, copie). Statuts = icône + texte. Icônes décoratives
+Mail et Copy (contact, copie), Route (parcours), Mic (dialogue vocal),
+ScanLine (imagerie), Activity (suivi opératoire), Network (interopérabilité). Statuts = icône + texte. Icônes décoratives
 masquées aux lecteurs d'écran.
 
 ## 5. Architecture technique
@@ -134,8 +143,14 @@ masquées aux lecteurs d'écran.
 - Configuration centrale `src/config/site.ts` : adresse de contact, mode
   démonstration, logo, mentions légales.
 - Routes : `/fr/…` et `/en/…` avec slugs traduits ; `/` redirige vers `/fr/`.
+  Huit pages : accueil, EZARIA, Parcours en oncologie (clé `workflow`, route
+  conservée `/fr|en/ezaria/demo/`), approche, équipe, partenariats, contact,
+  informations.
   Le sélecteur de langue conserve la page consultée.
-- JavaScript uniquement en îlots (menu, langue, démo, contact), sans appel réseau.
+- JavaScript uniquement en îlots (menu, contact), sans appel réseau.
+- Contact : aucun formulaire d'envoi tant qu'aucun canal de réception ne
+  fonctionne ; la page compose un message à copier (nom, courriel, établissement,
+  sujet, message).
 - Images via `astro:assets` (AVIF/WebP) ; originaux hors du site servi ; seul le
   visuel d'ouverture est préchargé.
 - Hébergement visé : Netlify (prévisualisation par PR, production depuis `main`).
@@ -158,9 +173,9 @@ Une PR n'est prête que si :
 - `astro check`, lint et build passent ;
 - la parité des clés FR/EN est complète et les signatures sont exactes ;
 - les tests Playwright passent à 360, 390, 768, 1 024 et 1 440 px : retour à
-  l'accueil, liens directs, menu mobile, bascule FR/EN, démo A/B (A = 1 point à
-  vérifier, B = 2) et réinitialisation, 4 sujets de contact, copie, absence
-  d'envoi réseau ;
+  l'accueil, liens directs, menu mobile (jusqu'à 1 180 px), bascule FR/EN,
+  ordre des cofondateurs et liens vers l'équipe, figures Parcours et EZARIA,
+  3 sujets de contact, copie, absence d'envoi réseau ;
 - axe ne relève aucune violation WCAG 2.2 AA ; focus visible ; Échap ferme une
   modale et rend le focus ; zoom 200 % utilisable ;
 - Lighthouse mobile ≥ 95 (performance, accessibilité, bonnes pratiques, SEO).
@@ -177,6 +192,9 @@ Commande unique : `npm run verify` (types, parité FR/EN, build, Playwright + ax
 | 2026-12-10 | Pages dédiées par rubrique plutôt qu'une page unique | Actée |
 | 2026-12-10 | Logo officiel de Louis intégré (remplace les pistes A/B/C) | Actée |
 | 2026-12-10 | Charte du site alignée sur le logo : marine + turquoise, abandon de l'or | Actée |
+| 2026-12-10 | Contenu v2 de Louis intégré (8 pages, figures, ordre des cofondateurs) ; démo A/B retirée | Actée |
+| 2026-12-10 | Texte au présent avec mention discrète « en conception » | Actée |
+| 2026-12-10 | Trois photos du contenu v2 à fournir par Louis | En attente |
 | 2026-12-09 | Aucune production sans accord écrit de Louis | Actée |
 | 2026-12-10 | Entreprise renommée Ezaria HealthCare System ; le produit reste EZARIA ; abandon de TEVUNOR AI | Actée |
 | 2026-12-10 | Domaine ezariahealth.com acheté par Louis, configuré dans le site | Actée |

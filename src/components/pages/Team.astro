@@ -3,9 +3,7 @@ import { t, type Locale } from '../../i18n';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const d = t(lang);
-// Champs futurs (portrait, fonction, biographie, lien) : masqués tant qu'ils sont vides.
-type Member = (typeof d.team.members)[number] & { bio?: string; link?: string; portrait?: string };
-const members = d.team.members as Member[];
+// Aucun portrait tant qu'aucune photo validée n'est fournie : initiales seulement.
 ---
 <section class="page-hero">
   <div class="wrap narrow">
@@ -17,13 +15,13 @@ const members = d.team.members as Member[];
 <section class="section">
   <div class="wrap">
     <ul class="founders">
-      {members.map((m) => (
+      {d.team.members.map((m) => (
         <li class="founder">
           <span class="founder__initials" aria-hidden="true">{m.initials}</span>
           <h2 class="founder__name">{m.name}<span class="founder__degree">, {m.degree}</span></h2>
           <p class="founder__role">{m.role}</p>
-          {m.bio && <p class="founder__bio">{m.bio}</p>}
-          {m.link && <p><a href={m.link}>{m.link}</a></p>}
+          <p class="founder__function">{m.function}</p>
+          {m.contribution && <p class="founder__bio">{m.contribution}</p>}
         </li>
       ))}
     </ul>

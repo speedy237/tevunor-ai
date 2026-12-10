@@ -7,18 +7,18 @@ import { t, href, type Locale } from '../../i18n';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const d = t(lang);
-const s = d.home.sections;
+const h = d.home;
 ---
 <section class="hero">
   <Picture class="hero__img" pictureAttributes={{ class: "hero__art" }} src={helix} formats={['avif', 'webp']} widths={[800, 1200, 1600, 1942]}
     sizes="(max-width: 760px) 100vw, 70vw" alt="" loading="eager" fetchpriority="high" />
   <div class="wrap hero__inner">
-    <p class="eyebrow eyebrow--light">{d.home.eyebrow}</p>
-    <h1 class="hero__title"><span>{d.home.titleA}</span> <span>{d.home.titleB}</span> <em>{d.home.titleEm}</em></h1>
-    <p class="hero__lead">{d.home.lead}</p>
+    <p class="hero__signature" data-signature>{h.titleA} {h.titleB} <em>{h.titleEm}</em></p>
+    <h1 class="hero__title">{h.title}</h1>
+    <p class="hero__lead">{h.lead}</p>
     <div class="buttons">
-      <a class="btn btn--primary" href={href('ezaria', lang)}>{d.home.ctaPrimary}</a>
-      <a class="btn btn--outline-light" href={href('demo', lang)} data-demo-open><Icon name="Columns2" size={20} /> {d.home.ctaDemo}</a>
+      <a class="btn btn--primary" href={href('ezaria', lang)}>{h.ctaPrimary}</a>
+      <a class="btn btn--outline-light" href={href('workflow', lang)}><Icon name="Route" size={20} /> {h.ctaWorkflow}</a>
     </div>
     <p class="pill">{d.common.inDevelopment}</p>
   </div>
@@ -27,45 +27,49 @@ const s = d.home.sections;
 <section class="section">
   <div class="wrap split">
     <div class="split__text">
-      <p class="eyebrow">EZARIA</p>
-      <h2>{s.ezariaTitle}</h2>
-      <p>{s.ezariaText}</p>
-      <p><a class="link-arrow" href={href('ezaria', lang)}>{s.ezariaLink} <Icon name="ArrowRight" size={18} /></a></p>
+      <p class="eyebrow"><Icon name="FileText" size={18} /> EZARIA</p>
+      <h2>{h.recordTitle}</h2>
+      <p>{h.recordText}</p>
+      <p><a class="link-arrow" href={href('workflow', lang)}>{h.ctaWorkflow} <Icon name="ArrowRight" size={18} /></a></p>
     </div>
     <figure class="split__media">
-      <Picture src={research} formats={['avif', 'webp']} widths={[480, 720, 1000]} sizes="(max-width: 960px) 100vw, 45vw" alt={d.ezaria.photoAlt} loading="lazy" />
-      <figcaption>{d.ezaria.photoCaption}</figcaption>
+      <Picture src={research} formats={['avif', 'webp']} widths={[480, 720, 1000]} sizes="(max-width: 960px) 100vw, 45vw" alt={h.recordPhotoAlt} loading="lazy" />
+      <figcaption>{d.common.photoCaption}</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="section section--mist">
   <div class="wrap narrow">
-    <p class="eyebrow"><Icon name="Microscope" size={18} /> {d.approach.eyebrow}</p>
-    <h2>{s.approachTitle}</h2>
-    <p>{s.approachText}</p>
-    <p><a class="link-arrow" href={href('approach', lang)}>{s.approachLink} <Icon name="ArrowRight" size={18} /></a></p>
+    <p class="eyebrow"><Icon name="Mic" size={18} /> EZARIA</p>
+    <h2>{h.voiceTitle}</h2>
+    <p>{h.voiceText}</p>
+    <p><a class="link-arrow" href={href('ezaria', lang)}>{h.ctaPrimary} <Icon name="ArrowRight" size={18} /></a></p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
     <p class="eyebrow"><Icon name="Users" size={18} /> {d.team.eyebrow}</p>
-    <h2>{s.teamTitle}</h2>
+    <h2>{h.teamTitle}</h2>
     <ul class="founders founders--compact">
       {d.team.members.map((m) => (
-        <li class="founder"><span class="founder__initials" aria-hidden="true">{m.initials}</span><span class="founder__name">{m.name}<span class="founder__degree">, {m.degree}</span></span><span class="founder__role">{m.role}</span></li>
+        <li class="founder">
+          <span class="founder__initials" aria-hidden="true">{m.initials}</span>
+          <span class="founder__name">{m.name}<span class="founder__degree">, {m.degree}</span></span>
+          <span class="founder__role">{m.role}</span>
+          <span class="founder__function">{m.function}</span>
+        </li>
       ))}
     </ul>
-    <p><a class="link-arrow" href={href('team', lang)}>{s.teamLink} <Icon name="ArrowRight" size={18} /></a></p>
+    <p><a class="link-arrow" href={href('team', lang)}>{h.teamLink} <Icon name="ArrowRight" size={18} /></a></p>
   </div>
 </section>
 
 <section class="section section--night">
   <div class="wrap narrow">
     <p class="eyebrow eyebrow--light"><Icon name="Handshake" size={18} /> {d.partners.eyebrow}</p>
-    <h2>{s.partnersTitle}</h2>
-    <p>{s.partnersText}</p>
-    <p><a class="btn btn--primary" href={href('partners', lang)}>{s.partnersLink}</a></p>
+    <h2>{h.partnersTitle}</h2>
+    <p><a class="btn btn--primary" href={href('partners', lang)}>{h.partnersLink}</a></p>
   </div>
 </section>

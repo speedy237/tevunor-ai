@@ -8,7 +8,7 @@ interface Props { lang: Locale; page: PageKey | 'notFound' }
 const { lang, page } = Astro.props;
 const d = t(lang);
 const other = otherLocale(lang);
-const items = ['home', 'ezaria', 'approach', 'team', 'partners', 'contact'] as const;
+const items = ['home', 'ezaria', 'workflow', 'approach', 'team', 'partners', 'contact'] as const;
 const switchHref = page === 'notFound' ? href('home', other) : href(page, other);
 ---
 <footer class="site-footer">

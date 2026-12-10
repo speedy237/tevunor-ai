@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1440) <= 960;
+const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1440) <= 1180;
 
 async function openNav(page: Page) {
   if (isMobile(page)) await page.getByRole('button', { name: /Ouvrir le menu|Open menu/ }).click();
@@ -24,13 +24,30 @@ test('liens directs : chaque rubrique répond avec un titre, une description et 
   }
 });
 
-test('signature exacte en français et en anglais', async ({ page }) => {
+test('signature exacte et titre de l’accueil en français et en anglais', async ({ page }) => {
   await page.goto('/fr/');
-  await expect(page.locator('h1')).toHaveText('L’intelligence qui éclaire la médecine.');
-  await expect(page.locator('h1 em')).toHaveText('la médecine.');
+  await expect(page.locator('[data-signature]')).toHaveText('L’intelligence qui éclaire la médecine.');
+  await expect(page.locator('[data-signature] em')).toHaveText('la médecine.');
+  await expect(page.locator('h1')).toHaveText('Que change ce résultat pour ma patiente ?');
   await page.goto('/en/');
-  await expect(page.locator('h1')).toHaveText('Intelligence that illuminates medicine.');
-  await expect(page.locator('h1 em')).toHaveText('medicine.');
+  await expect(page.locator('[data-signature]')).toHaveText('Intelligence that illuminates medicine.');
+  await expect(page.locator('[data-signature] em')).toHaveText('medicine.');
+  await expect(page.locator('h1')).toHaveText('What does this result change for my patient?');
+});
+
+test('accueil : les trois cofondateurs dans le même ordre, lien vers l’équipe', async ({ page }) => {
+  const order = ['Raissa Nzouadjeu', 'Gael Kamdem', 'Jordan Yiyueme'];
+  for (const [path, link, target] of [['/fr/', 'Découvrir l’équipe', /\/fr\/equipe\/$/], ['/en/', 'Meet the team', /\/en\/team\/$/]] as const) {
+    await page.goto(path);
+    const names = await page.locator('.founders .founder__name').allInnerTexts();
+    expect(names.map((n) => n.split(',')[0].trim())).toEqual(order);
+    await expect(page.locator('.founders .founder__function').first()).not.toBeEmpty();
+    await page.getByRole('link', { name: link }).click();
+    await expect(page).toHaveURL(target);
+    const teamNames = await page.locator('.founder__name').allInnerTexts();
+    expect(teamNames.map((n) => n.split(',')[0].trim())).toEqual(order);
+    await expect(page.locator('.founder__bio')).toHaveCount(3);
+  }
 });
 
 test('le logo ramène à l’accueil', async ({ page }) => {
@@ -50,7 +67,7 @@ test('menu : navigation vers chaque rubrique, menu mobile au clavier', async ({ 
   }
   await page.getByRole('navigation', { name: 'Navigation principale' }).first().getByRole('link', { name: 'Partenariats' }).click();
   await expect(page).toHaveURL(/\/fr\/partenariats\/$/);
-  await expect(page.locator('h1')).toContainText('Construire EZARIA');
+  await expect(page.locator('h1')).toContainText('Travailler avec');
 });
 
 test('le sélecteur de langue conserve la rubrique consultée', async ({ page }) => {
@@ -64,63 +81,63 @@ test('le sélecteur de langue conserve la rubrique consultée', async ({ page })
   await expect(page).toHaveURL(/\/fr\/approche\/$/);
 });
 
-test('démo : protocole A puis B, dépli, réinitialisation', async ({ page }) => {
+test('parcours : trois étapes, chronologie illustrative, lien vers l’approche', async ({ page }) => {
   await page.goto('/fr/ezaria/demo/');
-  const demo = page.locator('[data-demo]');
-  await expect(demo.getByText('Simulation • Dossier et protocoles fictifs')).toBeVisible();
-  await expect(demo.locator('[data-protocol]:visible .demo__count')).toContainText('1 point à vérifier');
-  await demo.getByRole('radio', { name: 'Protocole B' }).check();
-  await expect(demo.locator('[data-protocol]:visible .demo__count')).toContainText('2 points à vérifier');
-  await expect(demo.locator('[data-protocol]:visible')).toContainText('Imagerie de référence disponible');
-  const row = demo.locator('[data-protocol]:visible summary').nth(2);
-  await row.click();
-  await expect(demo.locator('[data-protocol]:visible .criterion__detail').nth(2)).toBeVisible();
-  await demo.getByRole('button', { name: 'Réinitialiser' }).click();
-  await expect(demo.locator('[data-protocol]:visible .demo__count')).toContainText('1 point à vérifier');
-  await expect(demo.locator('details[open]')).toHaveCount(0);
-  await expect(demo).not.toContainText(/score|éligible\b/i);
+  await expect(page.locator('.step')).toHaveCount(3);
+  await expect(page.locator('.timeline__item')).toHaveCount(3);
+  await expect(page.locator('.timeline__time').first()).toHaveText('09:10');
+  await expect(page.locator('.timeline__note')).toContainText('Scénario illustratif');
+  await page.getByRole('link', { name: 'Découvrir notre approche' }).click();
+  await expect(page).toHaveURL(/\/fr\/approche\/$/);
+  await page.goto('/en/ezaria/demo/');
+  await expect(page.locator('h1')).toHaveText('A result arrives between appointments');
 });
 
-test('démo en fenêtre : ouverte depuis l’accueil, fermée par Échap, focus rendu', async ({ page }) => {
-  await page.goto('/en/');
-  const trigger = page.locator('.hero [data-demo-open]');
-  await trigger.click();
-  const dialog = page.locator('[data-demo-dialog]');
-  await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('2 items to check', { useInnerText: false });
-  await page.keyboard.press('Escape');
-  await expect(dialog).toBeHidden();
-  await expect(trigger).toBeFocused();
+test('EZARIA : tableau des critères avec statuts icône + texte, sans score', async ({ page }) => {
+  await page.goto('/fr/ezaria/');
+  const table = page.locator('.study__table');
+  await expect(table.locator('tbody tr')).toHaveCount(3);
+  await expect(table.locator('.status--documented')).toHaveCount(2);
+  await expect(table.locator('.status--toCheck')).toHaveText(/À vérifier dans le dossier d’oncologie/);
+  await expect(page.locator('.study__note')).toContainText('illustratifs');
+  await expect(page.locator('main')).not.toContainText(/score|éligible\b/i);
+  await page.getByRole('link', { name: 'Explorer le parcours en oncologie' }).click();
+  await expect(page).toHaveURL(/\/fr\/ezaria\/demo\/$/);
 });
 
-test('partenariats : les quatre profils présélectionnent le bon sujet', async ({ page }) => {
-  for (const topic of ['clinical', 'research', 'invest', 'press']) {
+test('partenariats : les trois profils présélectionnent le bon sujet', async ({ page }) => {
+  for (const topic of ['care', 'research', 'tech']) {
     await page.goto('/fr/partenariats/');
     await page.locator(`[data-topic-link="${topic}"]`).click();
     await expect(page.locator('[data-topic]')).toHaveValue(topic);
     await expect(page.locator('[data-draft]')).not.toHaveValue('');
   }
   await page.goto('/en/partnerships/');
-  await page.locator('[data-topic-link="press"]').click();
-  await expect(page.locator('[data-draft]')).toHaveValue(/interview with the three co-founders/);
+  await page.locator('[data-topic-link="tech"]').click();
+  await expect(page.locator('[data-draft]')).toHaveValue(/exchange of a result between our systems/);
 });
 
 test('contact : brouillon conservé, copie, aucun envoi ni mailto', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/fr/contact/');
   await expect(page.getByText('Adresse fictive de démonstration. Aucun message ne sera envoyé.').first()).toBeVisible();
-  await expect(page.getByText('N’incluez aucune donnée de patient.')).toBeVisible();
+  await expect(page.getByText('N’incluez aucune donnée de santé personnelle.')).toBeVisible();
   expect(await page.locator('a[href^="mailto:"]').count()).toBe(0);
   await page.locator('[data-topic]').selectOption('research');
   await page.locator('[data-draft]').fill('Brouillon modifié');
-  await page.locator('[data-topic]').selectOption('press');
+  await page.getByLabel('Nom').fill('Dre Exemple');
+  await page.getByLabel('Établissement').fill('Centre fictif');
+  await page.locator('[data-topic]').selectOption('tech');
   await page.locator('[data-topic]').selectOption('research');
   await expect(page.locator('[data-draft]')).toHaveValue('Brouillon modifié');
   await page.reload();
   await page.locator('[data-topic]').selectOption('research');
   await expect(page.locator('[data-draft]')).toHaveValue('Brouillon modifié');
+  await expect(page.getByLabel('Nom')).toHaveValue('Dre Exemple');
   await page.getByRole('button', { name: 'Copier le message' }).click();
   await expect(page.locator('[data-feedback]')).not.toBeEmpty();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toBe('Brouillon modifié\n\nDre Exemple\nCentre fictif');
 });
 
 test('aucune requête vers un service externe', async ({ page }) => {

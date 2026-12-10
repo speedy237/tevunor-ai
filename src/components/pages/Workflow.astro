@@ -1,0 +1,46 @@
+---
+import Icon from '../Icon.astro';
+import { t, href, type Locale } from '../../i18n';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const d = t(lang);
+const w = d.workflow;
+const icons = ['FileText', 'Stethoscope', 'Users'] as const;
+---
+<section class="page-hero">
+  <div class="wrap narrow">
+    <p class="eyebrow eyebrow--light">{w.eyebrow}</p>
+    <h1>{w.title}</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <ol class="steps">
+      {w.steps.map((step, i) => (
+        <li class="step">
+          <span class="step__num" aria-hidden="true">{i + 1}</span>
+          <h2 class="step__title"><Icon name={icons[i] ?? 'FileText'} size={22} /> {step.title}</h2>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<section class="section section--mist">
+  <div class="wrap">
+    <figure class="timeline" aria-labelledby="timeline-title">
+      <h2 id="timeline-title" class="timeline__title">{w.timeline.title}</h2>
+      <ol class="timeline__list">
+        {w.timeline.items.map((it) => (
+          <li class="timeline__item">
+            <time class="timeline__time" datetime={it.time}>{it.time}</time>
+            <h3>{it.title}</h3>
+            <p>{it.text}</p>
+          </li>
+        ))}
+      </ol>
+      <figcaption class="timeline__note"><Icon name="CircleHelp" size={18} /> {w.timeline.note}</figcaption>
+    </figure>
+    <p class="timeline__cta"><a class="btn btn--dark" href={href('approach', lang)}>{w.approachLink}</a></p>
+  </div>
+</section>

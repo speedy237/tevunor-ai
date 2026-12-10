@@ -1,46 +1,29 @@
 ---
-import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
-import research from '../../assets/research.jpg';
+import StudyReview from '../StudyReview.astro';
 import { t, href, type Locale } from '../../i18n';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const d = t(lang);
-const stepIcons = ['FileText', 'Search', 'Users'] as const;
+const icons = { results: 'FileText', voice: 'Mic', research: 'Columns2', imaging: 'ScanLine', surgery: 'Activity' } as const;
 ---
 <section class="page-hero">
   <div class="wrap narrow">
     <p class="eyebrow eyebrow--light">{d.ezaria.eyebrow}</p>
     <h1>{d.ezaria.title}</h1>
-    <p class="lead">{d.ezaria.intro}</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <h2>{d.ezaria.stepsTitle}</h2>
-    <ol class="steps">
-      {d.ezaria.steps.map((step, i) => (
-        <li class="step">
-          <span class="step__num" aria-hidden="true">{i + 1}</span>
-          <h3><Icon name={stepIcons[i] ?? 'FileText'} size={22} /> {step.title}</h3>
-          <p>{step.text}</p>
-          <p class="step__example"><span class="step__example-label">{d.ezaria.exampleLabel}</span> {step.example}</p>
+    <ul class="features">
+      {d.ezaria.features.map((f) => (
+        <li class={`feature feature--${f.id}`} id={f.id}>
+          <h2><Icon name={icons[f.id as keyof typeof icons] ?? 'FileText'} size={24} /> {f.title}</h2>
+          <p>{f.text}</p>
+          {f.id === 'research' && <StudyReview lang={lang} />}
         </li>
       ))}
-    </ol>
-  </div>
-</section>
-<section class="section section--mist">
-  <div class="wrap split">
-    <figure class="split__media">
-      <Picture src={research} formats={['avif', 'webp']} widths={[480, 720, 1000]} sizes="(max-width: 960px) 100vw, 45vw" alt={d.ezaria.photoAlt} loading="lazy" />
-      <figcaption>{d.ezaria.photoCaption}</figcaption>
-    </figure>
-    <div class="split__text">
-      <h2><Icon name="Stethoscope" size={24} /> {d.ezaria.limitsTitle}</h2>
-      <p>{d.ezaria.limits}</p>
-      <p>{d.ezaria.demoText}</p>
-      <p><a class="btn btn--dark" href={href('demo', lang)} data-demo-open><Icon name="Columns2" size={20} /> {d.ezaria.demoCta}</a></p>
-    </div>
+    </ul>
+    <p><a class="btn btn--dark" href={href('workflow', lang)}><Icon name="Route" size={20} /> {d.ezaria.workflowLink}</a></p>
   </div>
 </section>

@@ -4,25 +4,24 @@ import { t, type Locale } from '../../i18n';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const d = t(lang);
-const icons = ['BookOpenCheck', 'CircleHelp', 'Microscope'] as const;
+const icons = ['Network', 'Microscope'] as const;
 ---
 <section class="page-hero">
   <div class="wrap narrow">
     <p class="eyebrow eyebrow--light">{d.approach.eyebrow}</p>
     <h1>{d.approach.title}</h1>
-    <p class="lead">{d.approach.text}</p>
+    <p class="lead">{d.approach.intro}</p>
   </div>
 </section>
 <section class="section">
-  <div class="wrap narrow">
-    <h2>{d.approach.commitmentsTitle}</h2>
-    <div class="accordion">
-      {d.approach.commitments.map((c, i) => (
-        <details open={i === 0}>
-          <summary><Icon name={icons[i] ?? 'BookOpenCheck'} size={22} /> <span>{c.title}</span><Icon name="ChevronDown" size={20} class="accordion__chevron" /></summary>
-          <p>{c.text}</p>
-        </details>
+  <div class="wrap">
+    <ul class="entries">
+      {d.approach.blocks.map((b, i) => (
+        <li class="entry">
+          <h2><Icon name={icons[i] ?? 'BookOpenCheck'} size={24} /> {b.title}</h2>
+          <p>{b.text}</p>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </section>

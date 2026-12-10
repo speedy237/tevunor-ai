@@ -19,6 +19,12 @@ const drafts = Object.fromEntries(topics.map(([k, v]) => [k, v.draft]));
     </div>
   </div>
   <form class="composer__form" data-composer-form novalidate>
+    <label for="c-name">{d.contact.nameLabel}</label>
+    <input id="c-name" name="name" type="text" autocomplete="name" maxlength="120" data-field="name" />
+    <label for="c-email">{d.contact.emailLabel}</label>
+    <input id="c-email" name="email" type="email" autocomplete="email" maxlength="160" data-field="email" />
+    <label for="c-institution">{d.contact.institutionLabel}</label>
+    <input id="c-institution" name="institution" type="text" autocomplete="organization" maxlength="160" data-field="institution" />
     <label for="topic">{d.contact.topicLabel}</label>
     <div class="select">
       <select id="topic" name="topic" data-topic>

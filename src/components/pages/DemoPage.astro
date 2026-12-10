@@ -1,9 +1,0 @@
----
-import Demo from '../Demo.astro';
-import type { Locale } from '../../i18n';
-interface Props { lang: Locale }
-const { lang } = Astro.props;
----
-<section class="section section--demo">
-  <div class="wrap"><Demo lang={lang} headingLevel="h1" idPrefix="page-demo" /></div>
-</section>

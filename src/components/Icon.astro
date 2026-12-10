@@ -4,7 +4,8 @@ import * as icons from 'lucide-static';
 type IconName =
   | 'FileText' | 'Search' | 'Columns2' | 'BookOpenCheck' | 'CircleCheck' | 'CircleHelp'
   | 'Stethoscope' | 'Microscope' | 'ShieldCheck' | 'Users' | 'Handshake' | 'Globe'
-  | 'Mail' | 'Copy' | 'Menu' | 'X' | 'ArrowRight' | 'RotateCcw' | 'ChevronDown' | 'Building2' | 'Landmark' | 'Newspaper';
+  | 'Mail' | 'Copy' | 'Menu' | 'X' | 'ArrowRight' | 'RotateCcw' | 'ChevronDown' | 'Building2' | 'Landmark' | 'Newspaper'
+  | 'Route' | 'Mic' | 'ScanLine' | 'Activity' | 'Clock' | 'Network';
 
 interface Props { name: IconName; size?: number; label?: string; class?: string }
 const { name, size = 24, label, class: className } = Astro.props;

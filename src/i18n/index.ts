@@ -12,13 +12,14 @@ export function t(lang: Locale): Dict {
 }
 
 /** Clés de page et slugs traduits. */
-export const pages = ['home', 'ezaria', 'demo', 'approach', 'team', 'partners', 'contact', 'legal'] as const;
+export const pages = ['home', 'ezaria', 'workflow', 'approach', 'team', 'partners', 'contact', 'legal'] as const;
 export type PageKey = (typeof pages)[number];
 
 const slugs: Record<PageKey, Record<Locale, string>> = {
   home: { fr: '', en: '' },
   ezaria: { fr: 'ezaria', en: 'ezaria' },
-  demo: { fr: 'ezaria/demo', en: 'ezaria/demo' },
+  // Route conservée (liens existants) : page « Parcours en oncologie ».
+  workflow: { fr: 'ezaria/demo', en: 'ezaria/demo' },
   approach: { fr: 'approche', en: 'approach' },
   team: { fr: 'equipe', en: 'team' },
   partners: { fr: 'partenariats', en: 'partnerships' },

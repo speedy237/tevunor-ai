@@ -1,21 +1,22 @@
 {
   "meta": {
-    "home": { "title": "Ezaria HealthCare System | Artificial intelligence and clinical research", "description": "Discover EZARIA, a clinical research assistant in development to help prepare oncology trial reviews." },
-    "ezaria": { "title": "EZARIA | Preparing a trial review, criterion by criterion", "description": "EZARIA, a clinical research assistant in development: gather the relevant information, examine each criterion and prepare the team discussion." },
-    "demo": { "title": "EZARIA fictional case | Ezaria HealthCare System", "description": "Fixed-data simulation: compare a fictional record with the criteria of two illustrative trial protocols." },
-    "approach": { "title": "Our approach | Ezaria HealthCare System", "description": "Why we start with oncology trial reviews, and our three commitments: sources, visible uncertainty, evaluation with clinical teams." },
-    "team": { "title": "Founding team | Ezaria HealthCare System", "description": "The three co-founders of Ezaria HealthCare System: Gael Kamdem, Raissa Nzouadjeu and Jordan Yiyueme." },
-    "partners": { "title": "Partnerships | Ezaria HealthCare System", "description": "Hospitals, laboratories, incubators, investors and media: let’s build EZARIA with the teams on the ground." },
-    "contact": { "title": "Contact us | Ezaria HealthCare System", "description": "Prepare a message for the Ezaria HealthCare System team based on your profile." },
-    "legal": { "title": "Information and privacy | Ezaria HealthCare System", "description": "Information about this website, its publisher and how data is handled." },
-    "notFound": { "title": "Page not found | Ezaria HealthCare System", "description": "This page does not exist or has moved." }
+    "home": { "title": "What does this result change for my patient? | Ezaria HealthCare System", "description": "EZARIA is a clinical assistant designed to bring together care team notes, lab results, imaging and medical literature, starting with breast cancer care." },
+    "ezaria": { "title": "From the patient record to the clinical discussion | EZARIA", "description": "Review results in context, talk during the visit, prepare for treatment discussions, review imaging and follow the surgical episode with EZARIA." },
+    "workflow": { "title": "A result arrives between appointments | EZARIA", "description": "Before the visit, during the visit, at handover: how the team finds a pathology addendum and assigns follow-up." },
+    "approach": { "title": "Trace each finding to its source | Ezaria HealthCare System", "description": "A measurement has a unit and a date. Our approach preserves that context from the lab to the consultation and from one care team to the next." },
+    "team": { "title": "Our founding team | Ezaria HealthCare System", "description": "Raissa Nzouadjeu, Gael Kamdem and Jordan Yiyueme: three founders bringing patient history and medical evidence into the same conversation." },
+    "partners": { "title": "Work with Ezaria HealthCare System", "description": "Care teams, research teams and hospital technology teams: bring a question and let us identify together what information matters." },
+    "contact": { "title": "Contact the EZARIA team | Ezaria HealthCare System", "description": "For clinical, research or technical enquiries, tell us about your institution, your role and the question you would like to explore." },
+    "legal": { "title": "About this website | Ezaria HealthCare System", "description": "This website introduces EZARIA, its areas of focus and the people behind Ezaria HealthCare System. Information and privacy." },
+    "notFound": { "title": "Page not found | Ezaria HealthCare System", "description": "This page does not exist or has moved. Return to the Ezaria HealthCare System home page." }
   },
   "nav": {
     "label": "Main navigation",
     "home": "Home",
     "ezaria": "EZARIA",
+    "workflow": "Workflow",
     "approach": "Our approach",
-    "team": "Our team",
+    "team": "Team",
     "partners": "Partnerships",
     "contact": "Contact us",
     "menu": "Menu",
@@ -30,145 +31,135 @@
   "common": {
     "close": "Close",
     "inDevelopment": "In development",
-    "documented": "Documented",
-    "toCheck": "Check needed",
-    "simulation": "Simulation • Fictional record and protocols"
+    "illustrative": "Illustrative example",
+    "photoPending": "Photograph coming soon",
+    "photoCaption": "Illustration. The people shown are neither the founders nor partners."
   },
   "home": {
-    "eyebrow": "Medical artificial intelligence",
     "titleA": "Intelligence that",
     "titleB": "illuminates",
     "titleEm": "medicine.",
-    "lead": "Ezaria HealthCare System is designing EZARIA, a clinical research assistant intended to help medical teams compare information in a patient record with oncology trial criteria.",
-    "ctaPrimary": "Discover EZARIA",
-    "ctaDemo": "Explore a fictional case",
-    "sections": {
-      "ezariaTitle": "Preparing a trial review, criterion by criterion.",
-      "ezariaText": "Before discussing a trial with a patient, the team has to find the relevant information across several documents. EZARIA aims to make this preparation clearer, without ever replacing clinical review.",
-      "ezariaLink": "See the intended workflow",
-      "approachTitle": "Starting with oncology, alongside clinicians.",
-      "approachText": "Trace each finding to its source, make uncertainty visible and evaluate with clinical teams: three commitments that guide the design.",
-      "approachLink": "Read our approach",
-      "teamTitle": "Three co-founders, one shared ambition.",
-      "teamLink": "Meet the team",
-      "partnersTitle": "Building EZARIA with the teams on the ground.",
-      "partnersText": "Do you prepare trial reviews, conduct research or support healthcare innovation? Let’s talk.",
-      "partnersLink": "See partnerships"
-    }
+    "title": "What does this result change for my patient?",
+    "lead": "EZARIA is a clinical assistant designed to bring together care team notes, lab results, imaging and medical literature. Its first focus is breast cancer care, from consultation through postoperative follow-up.",
+    "ctaPrimary": "Explore EZARIA",
+    "ctaWorkflow": "Explore the oncology workflow",
+    "recordTitle": "Read the record in context",
+    "recordText": "A pathology report can change after an appointment. To prepare for the next visit, the team needs to know what the lab added, what information was available when the decision was made and who is responsible for reviewing the update.",
+    "recordPhotoAlt": "Two clinicians review a tablet in a hospital corridor.",
+    "voiceTitle": "Ask aloud. See the source.",
+    "voiceText": "“Was this result available at the last visit?” Voice interaction lets the clinician stay engaged with the patient. The original report, its date and the relevant passage give the clinician a clear reference to check.",
+    "voicePhotoAlt": "A physician listens to her patient. An audio waveform appears on a nearby screen.",
+    "teamTitle": "Founding team",
+    "teamLink": "Meet the team",
+    "partnersTitle": "Work with Ezaria HealthCare System",
+    "partnersLink": "Discuss a collaboration"
   },
   "ezaria": {
-    "eyebrow": "EZARIA • In development",
-    "title": "Preparing a trial review, criterion by criterion.",
-    "intro": "Before discussing a trial with a patient, the team has to find the relevant information across several documents. A date is missing, a report still needs to be located, a criterion deserves a second reading. This is the step where we want to help.",
-    "stepsTitle": "The intended workflow",
-    "steps": [
-      { "title": "Gather the relevant information", "text": "Find the relevant information and the documents it comes from.", "example": "Admission form dated March 3: age recorded." },
-      { "title": "Examine each criterion", "text": "Link each criterion to a passage in the record and make uncertainty visible.", "example": "Work-up within the last 30 days: date to be found." },
-      { "title": "Prepare the discussion", "text": "Group the open questions so the clinical team can carry out its own review.", "example": "Open question: where is the imaging report?" }
+    "eyebrow": "EZARIA",
+    "title": "From the patient record to the clinical discussion",
+    "features": [
+      { "id": "results", "title": "Review results in context.", "text": "Trace a workup over time, compare measurements in their original units and find the note behind a change. Examine the findings that support a clinical hypothesis alongside conflicting evidence and missing information." },
+      { "id": "voice", "title": "Talk during the visit.", "text": "Ask a question, interrupt a spoken response or read it silently. The clinician chooses what to share with the patient and reviews dictated notes before signing them." },
+      { "id": "research", "title": "Prepare for treatment discussions.", "text": "Compare a patient’s characteristics with the population in a published study. For a clinical trial, review its phase, dated recruitment status and eligibility criteria that still need checking. The study team confirms eligibility." },
+      { "id": "imaging", "title": "Review imaging.", "text": "Ask questions about MRI, PET/CT, X-ray and ultrasound reports. For breast MRI, the radiologist reviews any suggested location on the image. The record distinguishes that suggestion from the signed interpretation." },
+      { "id": "surgery", "title": "Follow the surgical episode.", "text": "Identify outstanding results before surgery and compare new findings with earlier observations during recovery. A useful alert identifies what changed, where the information came from and who is responsible for reviewing it." }
     ],
-    "exampleLabel": "Fictional example",
-    "photoAlt": "Illustration of two healthcare professionals reviewing a record on a tablet.",
-    "photoCaption": "Illustration. The people shown are neither the founders nor partners.",
-    "limitsTitle": "What EZARIA does not do",
-    "limits": "EZARIA is a project in development. It does not diagnose, prescribe treatment, determine trial eligibility or replace the clinical team.",
-    "demoCta": "Explore a fictional case",
-    "demoText": "Compare a fictional record with the criteria of two illustrative protocols."
-  },
-  "demo": {
-    "eyebrow": "EZARIA • Fictional case",
-    "title": "Compare a record with two protocols",
-    "recordTitle": "Fictional record summary",
-    "record": [
-      "54-year-old woman followed for breast cancer.",
-      "The admission form dated March 3 records her age.",
-      "The report dated March 5 mentions breast cancer.",
-      "A letter refers to a treatment, without exact dates.",
-      "The date of the latest work-up and the imaging report are missing from the record provided."
-    ],
-    "protocolLabel": "Fictional trial protocol",
-    "protocolA": "Protocol A",
-    "protocolB": "Protocol B",
-    "criteriaTitle": "Criteria and sources",
-    "openPoints": { "one": "{n} item to check", "other": "{n} items to check" },
-    "showSource": "Show the reasoning",
-    "hideSource": "Hide the reasoning",
-    "reset": "Reset",
-    "openFull": "Open the demo page",
-    "protocols": {
-      "a": [
-        { "criterion": "Minimum age 18", "status": "documented", "source": "March 3 form, age 54.", "detail": "Fictional excerpt: “Patient aged 54 at admission.”" },
-        { "criterion": "Documented breast cancer", "status": "documented", "source": "March 5 report.", "detail": "Fictional excerpt: “Breast cancer diagnosis confirmed.”" },
-        { "criterion": "Work-up within the last 30 days", "status": "toCheck", "source": "Find the work-up date.", "detail": "Question to ask: when was the latest work-up carried out?" }
+    "study": {
+      "title": "How the patient record compares with study criteria",
+      "intro": "An example of how a care team can review three criteria before a tumour board discussion.",
+      "colRecord": "Patient record",
+      "colCriteria": "Study criteria under review",
+      "rows": [
+        { "record": "Age at visit · 54 years", "criterion": "Age 18 or older", "status": "documented", "statusLabel": "Documented match" },
+        { "record": "Biopsy · invasive breast carcinoma", "criterion": "Histological confirmation required", "status": "documented", "statusLabel": "Documented match" },
+        { "record": "Prior treatment · incomplete history", "criterion": "No prior systemic therapy", "status": "toCheck", "statusLabel": "Check the oncology treatment history" }
       ],
-      "b": [
-        { "criterion": "Age 50 to 65", "status": "documented", "source": "March 3 form, age 54.", "detail": "Fictional excerpt: “Patient aged 54 at admission.”" },
-        { "criterion": "Treatment history available", "status": "toCheck", "source": "The letter does not give the dates.", "detail": "Question to ask: what are the start and end dates of the treatment mentioned?" },
-        { "criterion": "Baseline imaging available", "status": "toCheck", "source": "The report is missing.", "detail": "Question to ask: where is the baseline imaging report?" }
-      ]
+      "note": "Illustrative criteria: they do not refer to any published study, and the record is fictional."
     },
-    "disclaimer": "This example illustrates a concept in development. It does not determine eligibility or provide medical advice. Assessment remains the responsibility of the clinical team."
+    "imagingPhotoAlt": "Two clinicians review breast images on a monitor.",
+    "workflowLink": "Explore the oncology workflow"
+  },
+  "workflow": {
+    "eyebrow": "Oncology workflow",
+    "title": "A result arrives between appointments",
+    "steps": [
+      { "title": "Before the visit.", "text": "The resident prepares for the tumour board. The initial pathology report lists a pending analysis. The resident asks EZARIA, “Which report are we still waiting for?”" },
+      { "title": "During the visit.", "text": "The lab issues an addendum. The surgeon asks, “Show me the passage added since the previous version.” She reviews the update and discusses next steps with the patient." },
+      { "title": "At handover.", "text": "A nurse records a postoperative observation. The on-call physician can check the previous measurement, review the team’s note and assign follow-up." }
+    ],
+    "timeline": {
+      "title": "From an amended report to clinical review",
+      "items": [
+        { "time": "09:10", "title": "The lab amends the report", "text": "Institution A · The lab signs version 2 of the biopsy report." },
+        { "time": "09:12", "title": "The team sees what changed", "text": "Institution B · The record highlights the amended passage and retains the version reviewed at the visit." },
+        { "time": "09:25", "title": "The physician acknowledges receipt", "text": "The responsible physician opens the addendum and schedules it for the next tumour board." }
+      ],
+      "note": "Illustrative scenario: institutions, times and report are fictional."
+    },
+    "voicePhotoAlt": "A physician listens to her patient. An audio waveform appears on a nearby screen.",
+    "approachLink": "Explore our approach"
   },
   "approach": {
     "eyebrow": "Our approach",
-    "title": "Why start with oncology?",
-    "text": "We propose to start with breast cancer trial reviews. This scope lets us define, with clinicians, the information to find, the errors to watch for and the questions that must remain open. Other specialties may be studied after evaluation.",
-    "commitmentsTitle": "Three commitments",
-    "commitments": [
-      { "title": "Trace each finding to its source", "text": "For every piece of information, make it possible to find the document, the date and the passage concerned." },
-      { "title": "Make uncertainty visible", "text": "Missing information remains a question to resolve, never an assumption." },
-      { "title": "Evaluate with clinical teams", "text": "Study overlooked criteria, incorrect matches and preparation time together with clinical teams. These are future evaluation areas, not results." }
+    "title": "Trace each finding to its source",
+    "intro": "A measurement has a unit and a date. A report has an author and sometimes several versions. Our approach preserves that context as information moves from the lab to the consultation and from one care team to the next.",
+    "blocks": [
+      { "title": "Connecting institutions.", "text": "Our approach to interoperability in Canada centres on a gateway for exchanging records using the FHIR standard. The originating institution, clinical date and time of receipt help teams trace a result across systems." },
+      { "title": "Evaluating clinical workflows.", "text": "We focus on observable questions. Can the clinician find the correct version? Does an alert reach the person on call? Can the team tell when information is missing from a summary?" }
     ]
   },
   "team": {
     "eyebrow": "Ezaria HealthCare System",
-    "title": "The founding team",
-    "intro": "Three co-founders share one ambition: making clinical information easier to find, verify and discuss.",
+    "title": "Our founding team",
+    "intro": "The three founders of Ezaria HealthCare System share a question: how can clinicians bring a patient’s history and the relevant medical evidence into the same conversation when a decision is due?",
     "members": [
-      { "initials": "GK", "name": "Gael Kamdem", "degree": "PhD", "role": "Co-founder" },
-      { "initials": "RN", "name": "Raissa Nzouadjeu", "degree": "MSc", "role": "Co-founder" },
-      { "initials": "JY", "name": "Jordan Yiyueme", "degree": "MSc", "role": "Co-founder" }
+      { "initials": "RN", "name": "Raissa Nzouadjeu", "degree": "MSc", "role": "Co-founder", "function": "Biological Scientist", "contribution": "She brings a biological perspective to lab findings and relates them to the clinical observations in each patient record." },
+      { "initials": "GK", "name": "Gael Kamdem", "degree": "PhD", "role": "Co-founder", "function": "Generative AI Scientist & R&D Engineer", "contribution": "He explores how AI models connect clinical questions with patient records and relevant research." },
+      { "initials": "JY", "name": "Jordan Yiyueme", "degree": "MSc", "role": "Co-founder", "function": "Machine Learning & Platform Engineer", "contribution": "His work spans model integration, deployment and monitoring through MLOps, as well as data exchange across systems." }
     ]
   },
   "partners": {
     "eyebrow": "Partnerships",
-    "title": "Building EZARIA with the teams on the ground.",
-    "text": "How does your team prepare a trial review? Which documents are hardest to find? We want to test this concept against the practices of research teams and define with them the conditions for a first evaluation.",
+    "title": "Work with Ezaria HealthCare System",
     "entries": [
-      { "topic": "clinical", "title": "Hospitals and oncology centres", "text": "Describe a need from the field." },
-      { "topic": "research", "title": "Universities and laboratories", "text": "Discuss an evaluation method." },
-      { "topic": "invest", "title": "Incubators and investors", "text": "Learn about the roadmap." },
-      { "topic": "press", "title": "Media and public relations", "text": "Request an interview." }
+      { "topic": "care", "title": "Care teams.", "text": "Bring a question from a consultation, tumour board or handover. Together, we can identify what information matters and when the team needs it." },
+      { "topic": "research", "title": "Research teams.", "text": "Propose an evaluation protocol, a collection of publications or a question about how well study findings apply to a clinical profile." },
+      { "topic": "tech", "title": "Hospital technology teams.", "text": "Work through the exchange of a result between systems, from its initial release to a correction and acknowledgement by the receiving team." }
     ],
-    "entryAction": "Prepare a message"
+    "entryAction": "Discuss a collaboration"
   },
   "contact": {
-    "eyebrow": "Contact us",
-    "title": "Start a conversation",
-    "intro": "Choose a topic, edit the draft, then copy it into your email app. Nothing is sent from this page.",
+    "eyebrow": "Contact",
+    "title": "Contact the EZARIA team",
+    "intro": "For clinical, research or technical enquiries, tell us about your institution, your role and the question you would like to explore. Please include professional information only and leave out personal health information.",
+    "howTo": "This website does not send messages: prepare your text below, then copy it into your email.",
     "addressLabel": "Address",
     "fictiveNote": "Example address. No email will be sent.",
-    "topicLabel": "Topic",
-    "draftLabel": "Your message",
-    "noPatientData": "Do not include any patient information.",
+    "nameLabel": "Name",
+    "emailLabel": "Work email",
+    "institutionLabel": "Institution",
+    "topicLabel": "Subject",
+    "draftLabel": "Message",
+    "noPatientData": "Do not include any personal health information.",
     "copy": "Copy message",
-    "copied": "Message copied. Paste it into your email app.",
-    "copyFailed": "Automatic copy did not work. The text is selected: press Ctrl+C or ⌘+C.",
+    "copied": "Message copied. Paste it into your email.",
+    "copyFailed": "Automatic copy did not work. The text is selected: use Ctrl+C or ⌘+C.",
     "topics": {
-      "clinical": { "label": "Clinical partnership", "draft": "Hello Ezaria HealthCare System team, I would like to discuss how our centre prepares oncology trial criteria reviews. Would you be available for an initial conversation?" },
-      "research": { "label": "Research", "draft": "Hello, our team would like to discuss a protocol for evaluating EZARIA on fictional records. Could we arrange a conversation?" },
-      "invest": { "label": "Investment or incubation", "draft": "Hello, I would like to better understand the next steps of the project and the support you are looking for." },
-      "press": { "label": "Media", "draft": "Hello, I would like to propose an interview with the three co-founders about the design of EZARIA and the role of human review." }
+      "care": { "label": "Care team", "draft": "Hello, our team would like to share a question from a consultation, tumour board or handover and discuss it with you." },
+      "research": { "label": "Research team", "draft": "Hello, we would like to propose an evaluation protocol or a question about how well a study applies to a clinical profile." },
+      "tech": { "label": "Hospital technology team", "draft": "Hello, we would like to work through the exchange of a result between our systems with you, from its release to its acknowledgement." }
     }
   },
   "legal": {
-    "eyebrow": "Information",
-    "title": "Information and privacy",
-    "projectTitle": "About this website",
-    "projectText": "This website presents a project in development. The examples and illustrations are fictional. EZARIA is not available for medical use.",
+    "eyebrow": "Information and privacy",
+    "title": "About this website",
+    "text": "This website introduces EZARIA, its areas of focus and the people behind Ezaria HealthCare System. The oncology, imaging and research content is intended for professionals exploring our approach. For questions about your own health or medical record, contact your care team.",
+    "statusText": "EZARIA is in development and is not available for clinical use. The records, criteria and scenarios shown are illustrative.",
+    "contactLink": "Contact the EZARIA team",
     "dataTitle": "Your data",
-    "dataText": "This website uses no analytics tools and no cookies. The demo relies on a fictional record. The message draft stays in your browser for the life of the tab unless you choose to copy it.",
+    "dataText": "This website uses no analytics and no cookies. Your draft message stays in your browser for the duration of the tab unless you choose to copy it.",
     "publisherTitle": "Publisher and hosting",
-    "publisherPending": "Publisher and hosting information will be published before launch.",
+    "publisherPending": "Publisher and hosting details will be published before launch.",
     "fields": {
       "publisher": "Publisher",
       "legalForm": "Legal form",
