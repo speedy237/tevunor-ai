@@ -1,0 +1,28 @@
+---
+/** Figure « Le dossier au regard des critères d'une étude » (corpus v2). Données illustratives. */
+import Icon from './Icon.astro';
+import { t, type Locale } from '../i18n';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const s = t(lang).ezaria.study;
+---
+<figure class="study" aria-labelledby="study-title">
+  <h3 id="study-title" class="study__title">{s.title}</h3>
+  <p class="study__intro">{s.intro}</p>
+  <div class="study__scroll">
+    <table class="study__table">
+      <thead><tr><th scope="col">{s.colRecord}</th><th scope="col">{s.colCriteria}</th></tr></thead>
+      <tbody>
+        {s.rows.map((r) => (
+          <tr>
+            <td>{r.record}</td>
+            <td>{r.criterion}
+              <span class={`status status--${r.status}`}><Icon name={r.status === 'documented' ? 'CircleCheck' : 'CircleHelp'} size={18} /> {r.statusLabel}</span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="study__note"><Icon name="CircleHelp" size={18} /> {s.note}</figcaption>
+</figure>

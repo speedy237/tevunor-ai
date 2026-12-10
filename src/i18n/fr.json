@@ -1,0 +1,379 @@
+{
+  "meta": {
+    "home": {
+      "title": "Que change ce résultat pour ma patiente ? | Ezaria HealthCare System",
+      "description": "EZARIA est un assistant clinique conçu pour rapprocher les observations de l’équipe, les résultats biologiques, l’imagerie et la littérature médicale."
+    },
+    "ezaria": {
+      "title": "Du dossier à la discussion clinique | EZARIA",
+      "description": "Interroger les résultats, dialoguer pendant la consultation, préparer la discussion thérapeutique, relire l’imagerie et suivre l’intervention avec EZARIA."
+    },
+    "workflow": {
+      "title": "Un résultat arrive entre deux consultations | EZARIA",
+      "description": "Avant la visite, pendant la visite, à la relève : comment l’équipe retrouve un complément de biopsie et précise qui assure le suivi."
+    },
+    "approach": {
+      "title": "Pouvoir revenir à la source | Ezaria HealthCare System",
+      "description": "Une mesure porte une unité et une date. Notre approche préserve ce contexte du laboratoire à la consultation, puis d’une équipe à la suivante."
+    },
+    "team": {
+      "title": "L’équipe fondatrice | Ezaria HealthCare System",
+      "description": "Raissa Nzouadjeu, Gael Kamdem et Jordan Yiyueme : trois cofondateurs pour rapprocher les données d’un patient et les connaissances médicales."
+    },
+    "partners": {
+      "title": "Travailler avec Ezaria HealthCare System",
+      "description": "Équipes de soins, de recherche et numériques hospitalières : apportez une question et définissons ensemble l’information utile."
+    },
+    "contact": {
+      "title": "Contacter l’équipe EZARIA | Ezaria HealthCare System",
+      "description": "Pour une collaboration clinique, scientifique ou technique, présentez votre établissement, votre rôle et la question à examiner."
+    },
+    "legal": {
+      "title": "À propos de ce site | Ezaria HealthCare System",
+      "description": "Ce site présente EZARIA, ses domaines d’application et l’équipe d’Ezaria HealthCare System. Informations et confidentialité."
+    },
+    "notFound": {
+      "title": "Page introuvable | Ezaria HealthCare System",
+      "description": "Cette page n’existe pas ou a été déplacée. Revenez à l’accueil d’Ezaria HealthCare System."
+    }
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "home": "Accueil",
+    "ezaria": "EZARIA",
+    "workflow": "Parcours",
+    "approach": "Notre approche",
+    "team": "L’équipe",
+    "partners": "Partenariats",
+    "contact": "Nous contacter",
+    "menu": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "skip": "Aller au contenu",
+    "homeLink": "Ezaria HealthCare System, accueil",
+    "language": "Langue",
+    "switchTo": "English",
+    "switchLabel": "Read this page in English"
+  },
+  "common": {
+    "close": "Fermer",
+    "inDevelopment": "Projet en conception",
+    "illustrative": "Exemple illustratif",
+    "photoCaption": "Illustration. Les personnes représentées ne sont ni les fondateurs ni des partenaires."
+  },
+  "home": {
+    "titleA": "L’intelligence qui",
+    "titleB": "éclaire",
+    "titleEm": "la médecine.",
+    "title": "Que change ce résultat pour ma patiente ?",
+    "lead": "EZARIA est un assistant clinique conçu pour rapprocher les observations de l’équipe, les résultats biologiques, l’imagerie et la littérature médicale. Son premier domaine d’application est le cancer du sein, de la consultation au suivi après l’intervention.",
+    "ctaPrimary": "Découvrir EZARIA",
+    "ctaWorkflow": "Explorer le parcours en oncologie",
+    "recordTitle": "Un dossier qui se lit dans le temps",
+    "recordText": "Un rapport de biopsie peut être complété après une consultation. Pour préparer la suivante, trois informations comptent : ce que le laboratoire a ajouté, ce que l’équipe savait au moment de la décision et la personne chargée de revoir le résultat.",
+    "recordPhotoAlt": "Deux soignants consultent une tablette dans un couloir hospitalier.",
+    "voiceTitle": "Une question à voix haute, une source à l’écran",
+    "voiceText": "« Ce résultat était-il disponible lors de la dernière visite ? » Le dialogue vocal permet de rester dans l’échange avec la patiente. Le compte rendu, sa date et le passage concerné donnent au clinicien les éléments à vérifier.",
+    "voicePhotoAlt": "Une médecin écoute sa patiente. Une onde sonore apparaît sur l’écran voisin.",
+    "teamTitle": "L’équipe fondatrice",
+    "teamLink": "Découvrir l’équipe",
+    "partnersTitle": "Travailler avec Ezaria HealthCare System",
+    "partnersLink": "Discuter d’une collaboration",
+    "sources": {
+      "title": "Ce qu’EZARIA rapproche",
+      "items": [
+        {
+          "icon": "Users",
+          "title": "Les observations de l’équipe",
+          "text": "Notes de consultation, de concertation et de relève."
+        },
+        {
+          "icon": "Microscope",
+          "title": "Les résultats biologiques",
+          "text": "Chaque mesure avec son unité, sa date et sa version."
+        },
+        {
+          "icon": "ScanLine",
+          "title": "L’imagerie",
+          "text": "Comptes rendus d’IRM, de TEP-TDM, de radiographie et d’échographie."
+        },
+        {
+          "icon": "BookOpenCheck",
+          "title": "La littérature médicale",
+          "text": "Publications et essais cliniques, avec la population étudiée."
+        }
+      ]
+    },
+    "safeguards": {
+      "title": "Ce qui reste entre les mains de l’équipe",
+      "items": [
+        {
+          "title": "La source reste visible.",
+          "text": "Le compte rendu, sa date et le passage concerné accompagnent chaque élément."
+        },
+        {
+          "title": "Ce qui manque reste identifiable.",
+          "text": "Contradictions et données manquantes sont signalées, jamais comblées."
+        },
+        {
+          "title": "Le professionnel décide.",
+          "text": "Le soignant relit ses notes, le radiologue signe son avis, l’équipe investigatrice confirme l’admissibilité."
+        }
+      ]
+    }
+  },
+  "ezaria": {
+    "eyebrow": "EZARIA",
+    "title": "Du dossier à la discussion clinique",
+    "features": [
+      {
+        "id": "results",
+        "title": "Interroger les résultats.",
+        "text": "Reconstituer la chronologie d’un bilan, comparer deux mesures avec leurs unités et retrouver l’observation qui explique un changement. Pour chaque piste examinée, les éléments concordants, les contradictions et les données manquantes restent visibles."
+      },
+      {
+        "id": "voice",
+        "title": "Dialoguer pendant la consultation.",
+        "text": "Poser une question, interrompre la réponse ou passer à une lecture silencieuse. Le soignant choisit ce qu’il partage avec la patiente et relit toute note dictée avant de la valider."
+      },
+      {
+        "id": "research",
+        "title": "Préparer la discussion thérapeutique.",
+        "text": "Rapprocher les caractéristiques du dossier de la population étudiée dans une publication. Pour un essai clinique, examiner la phase, le statut de recrutement daté et les critères à vérifier. L’équipe investigatrice confirme l’admissibilité."
+      },
+      {
+        "id": "imaging",
+        "title": "Relire l’imagerie.",
+        "text": "Interroger les comptes rendus d’IRM, de TEP-TDM, de radiographie et d’échographie. En IRM mammaire, la revue d’une localisation proposée sur l’image relève du radiologue. La proposition et son avis signé ont chacun leur place dans le dossier."
+      },
+      {
+        "id": "surgery",
+        "title": "Suivre l’intervention et ses suites.",
+        "text": "Avant l’opération, identifier les bilans attendus. Après l’intervention, comparer les nouvelles observations aux valeurs antérieures. Une alerte utile précise le changement, sa source et le professionnel chargé de le revoir."
+      }
+    ],
+    "study": {
+      "title": "Le dossier au regard des critères d’une étude",
+      "intro": "Exemple de lecture de trois critères avant une discussion en concertation.",
+      "colRecord": "Éléments du dossier",
+      "colCriteria": "Critères examinés",
+      "rows": [
+        {
+          "record": "Âge à la consultation · 54 ans",
+          "criterion": "Âge de 18 ans ou plus",
+          "status": "documented",
+          "statusLabel": "Concordance documentée"
+        },
+        {
+          "record": "Biopsie · carcinome mammaire invasif",
+          "criterion": "Confirmation histologique requise",
+          "status": "documented",
+          "statusLabel": "Concordance documentée"
+        },
+        {
+          "record": "Traitement antérieur · historique incomplet",
+          "criterion": "Absence de traitement systémique antérieur",
+          "status": "toCheck",
+          "statusLabel": "À vérifier dans le dossier d’oncologie"
+        }
+      ],
+      "note": "Critères illustratifs : ils ne désignent aucune étude publiée et le dossier est fictif."
+    },
+    "imagingPhotoAlt": "Deux professionnelles examinent des images mammaires sur un moniteur.",
+    "lead": "Cinq usages, de la consultation au suivi après l’intervention. À chaque étape, la source reste visible et la décision revient à l’équipe.",
+    "indexLabel": "Sur cette page"
+  },
+  "workflow": {
+    "eyebrow": "Parcours en oncologie",
+    "title": "Un résultat arrive entre deux consultations",
+    "steps": [
+      {
+        "title": "Avant la visite.",
+        "text": "Le résident prépare la concertation. Le compte rendu initial mentionne une analyse complémentaire en attente. Sa question à EZARIA : « Quel document devons-nous encore recevoir ? »"
+      },
+      {
+        "title": "Pendant la visite.",
+        "text": "Le laboratoire transmet un addendum. La chirurgienne demande : « Montre-moi le passage ajouté depuis la dernière version. » Elle examine le complément et décide avec la patiente des prochaines étapes."
+      },
+      {
+        "title": "À la relève.",
+        "text": "L’infirmière consigne une observation postopératoire. Le médecin de garde peut retrouver la valeur antérieure, revoir la note de l’équipe et préciser qui assure le suivi."
+      }
+    ],
+    "timeline": {
+      "title": "Du rapport corrigé à sa relecture",
+      "items": [
+        {
+          "time": "09:10",
+          "title": "Le laboratoire corrige le rapport",
+          "text": "Établissement A · Le laboratoire signe la version 2 du compte rendu de biopsie."
+        },
+        {
+          "time": "09:12",
+          "title": "L’équipe retrouve la modification",
+          "text": "Établissement B · Le dossier affiche le passage modifié et conserve la version lue à la consultation."
+        },
+        {
+          "time": "09:25",
+          "title": "Le médecin accuse réception",
+          "text": "Le médecin responsable ouvre le complément et inscrit sa revue à la prochaine concertation."
+        }
+      ],
+      "note": "Scénario illustratif : établissements, horaires et rapport sont fictifs."
+    },
+    "lead": "Un complément de biopsie, trois moments du parcours : ce que l’équipe cherche, ce qu’elle retrouve et qui assure le suivi."
+  },
+  "approach": {
+    "eyebrow": "Notre approche",
+    "title": "Pouvoir revenir à la source",
+    "intro": "Une mesure porte une unité et une date. Un rapport porte une signature et parfois plusieurs versions. Notre approche consiste à préserver ce contexte lorsque l’information passe du laboratoire à la consultation, puis d’une équipe à la suivante.",
+    "blocks": [
+      {
+        "title": "Relier les établissements.",
+        "text": "Notre approche de l’interopérabilité au Canada s’appuie sur une passerelle d’échange et sur le standard FHIR. L’établissement d’origine, la date clinique et la date de réception permettent de comprendre le trajet d’un résultat."
+      },
+      {
+        "title": "Évaluer les usages.",
+        "text": "Nous retenons des questions observables : le clinicien retrouve-t-il la bonne version ? Une alerte arrive-t-elle à la personne de garde ? Une information manquante reste-t-elle identifiable dans la synthèse ?"
+      }
+    ]
+  },
+  "team": {
+    "eyebrow": "Ezaria HealthCare System",
+    "title": "L’équipe fondatrice",
+    "intro": "Ezaria HealthCare System réunit trois cofondateurs autour d’une question commune : comment rapprocher les données d’un patient et les connaissances médicales au moment où l’équipe doit prendre une décision ?",
+    "members": [
+      {
+        "initials": "RN",
+        "name": "Raissa Nzouadjeu",
+        "degree": "MSc",
+        "role": "Cofondatrice",
+        "function": "Scientifique en biologie",
+        "contribution": "Elle met les résultats biologiques en contexte et les relie aux observations cliniques du dossier."
+      },
+      {
+        "initials": "GK",
+        "name": "Gael Kamdem",
+        "degree": "PhD",
+        "role": "Cofondateur",
+        "function": "Chercheur en IA générative et ingénieur R&D",
+        "contribution": "Il explore comment les modèles d’IA rapprochent une question clinique des éléments du dossier et des publications pertinentes."
+      },
+      {
+        "initials": "JY",
+        "name": "Jordan Yiyueme",
+        "degree": "MSc",
+        "role": "Cofondateur",
+        "function": "Ingénieur en apprentissage automatique, MLOps et plateforme",
+        "contribution": "Il travaille à l’intégration, au déploiement et au suivi des modèles, ainsi qu’aux échanges de données entre systèmes."
+      }
+    ]
+  },
+  "partners": {
+    "eyebrow": "Partenariats",
+    "title": "Travailler avec Ezaria HealthCare System",
+    "entries": [
+      {
+        "topic": "care",
+        "title": "Équipes de soins.",
+        "text": "Apportez une question issue de la consultation, de la concertation ou de la relève. Ensemble, définissons l’information à retrouver et le moment où elle devient utile."
+      },
+      {
+        "topic": "research",
+        "title": "Équipes de recherche.",
+        "text": "Proposez un protocole d’évaluation, un corpus scientifique ou une question sur l’applicabilité d’une étude à un profil clinique."
+      },
+      {
+        "topic": "tech",
+        "title": "Équipes numériques hospitalières.",
+        "text": "Examinez avec nous la transmission d’un résultat entre systèmes, depuis son émission jusqu’à sa correction et sa prise en compte."
+      }
+    ],
+    "entryAction": "Discuter d’une collaboration",
+    "lead": "Trois façons de travailler ensemble, selon la question que porte votre équipe."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Contacter l’équipe EZARIA",
+    "intro": "Pour une collaboration clinique, scientifique ou technique, présentez votre établissement, votre rôle et la question que vous souhaitez examiner. Merci de réserver votre message aux informations professionnelles et d’en exclure les données de santé personnelles.",
+    "howTo": "Préparez votre message ci-dessous, puis ouvrez-le dans votre messagerie ou copiez-le. Ce site ne transmet aucune donnée.",
+    "addressLabel": "Adresse",
+    "fictiveNote": "Adresse fictive de démonstration. Aucun message ne sera envoyé.",
+    "nameLabel": "Nom",
+    "emailLabel": "Courriel professionnel",
+    "institutionLabel": "Établissement",
+    "topicLabel": "Sujet",
+    "draftLabel": "Message",
+    "noPatientData": "N’incluez aucune donnée de santé personnelle.",
+    "copy": "Copier le message",
+    "openMail": "Ouvrir dans ma messagerie",
+    "copied": "Message copié. Collez-le dans votre messagerie.",
+    "copyFailed": "La copie automatique n’a pas fonctionné. Le texte est sélectionné : utilisez Ctrl+C ou ⌘+C.",
+    "topics": {
+      "care": {
+        "label": "Équipe de soins",
+        "draft": "Bonjour, notre équipe souhaiterait vous présenter une question issue de la consultation, de la concertation ou de la relève, et en discuter avec vous."
+      },
+      "research": {
+        "label": "Équipe de recherche",
+        "draft": "Bonjour, nous aimerions vous proposer un protocole d’évaluation ou une question sur l’applicabilité d’une étude à un profil clinique."
+      },
+      "tech": {
+        "label": "Équipe numérique hospitalière",
+        "draft": "Bonjour, nous souhaiterions examiner avec vous la transmission d’un résultat entre nos systèmes, de son émission à sa prise en compte."
+      }
+    }
+  },
+  "legal": {
+    "eyebrow": "Informations et confidentialité",
+    "title": "À propos de ce site",
+    "text": "Ce site présente EZARIA, ses domaines d’application et l’équipe d’Ezaria HealthCare System. Les contenus sur l’oncologie, l’imagerie et la recherche s’adressent aux professionnels qui souhaitent découvrir notre approche. Pour une question concernant votre santé ou votre dossier, adressez-vous à votre équipe de soins.",
+    "statusText": "EZARIA est en cours de conception et n’est pas disponible pour un usage clinique. Les dossiers, critères et scénarios présentés sont illustratifs.",
+    "contactLink": "Contacter l’équipe EZARIA",
+    "dataTitle": "Vos données",
+    "dataText": "Ce site n’utilise ni outil de mesure d’audience ni cookie. Le brouillon de message reste dans votre navigateur, pour la durée de l’onglet, tant que vous ne choisissez pas de le copier.",
+    "publisherTitle": "Éditeur et hébergement",
+    "publisherPending": "Les informations sur l’éditeur et l’hébergeur seront publiées avant la mise en ligne.",
+    "fields": {
+      "publisher": "Éditeur",
+      "legalForm": "Forme juridique",
+      "address": "Adresse",
+      "registration": "Immatriculation",
+      "publicationDirector": "Directeur de la publication",
+      "host": "Hébergeur"
+    }
+  },
+  "notFound": {
+    "title": "Cette page est introuvable.",
+    "text": "Le lien est peut-être incomplet ou la page a été déplacée.",
+    "back": "Revenir à l’accueil"
+  },
+  "footer": {
+    "rights": "© {year} Ezaria HealthCare System",
+    "legal": "Informations et confidentialité",
+    "contactLabel": "Contact"
+  },
+  "next": {
+    "label": "Étape suivante",
+    "ezaria": {
+      "title": "Suivre un résultat entre deux consultations.",
+      "link": "Explorer le parcours en oncologie"
+    },
+    "workflow": {
+      "title": "Pourquoi chaque information garde sa source.",
+      "link": "Découvrir notre approche"
+    },
+    "approach": {
+      "title": "Les personnes derrière EZARIA.",
+      "link": "Découvrir l’équipe"
+    },
+    "team": {
+      "title": "Travailler avec Ezaria HealthCare System.",
+      "link": "Discuter d’une collaboration"
+    },
+    "partners": {
+      "title": "Présentez votre établissement et votre question.",
+      "link": "Contacter l’équipe EZARIA"
+    }
+  }
+}

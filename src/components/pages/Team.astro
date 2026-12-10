@@ -1,0 +1,31 @@
+---
+import NextStep from '../NextStep.astro';
+import { t, type Locale } from '../../i18n';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const d = t(lang);
+// Aucun portrait tant qu'aucune photo validée n'est fournie : initiales seulement.
+---
+<section class="page-hero">
+  <div class="wrap narrow">
+    <p class="eyebrow eyebrow--light">{d.team.eyebrow}</p>
+    <h1>{d.team.title}</h1>
+    <p class="lead">{d.team.intro}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <ul class="founders">
+      {d.team.members.map((m) => (
+        <li class="founder">
+          <span class="founder__initials" aria-hidden="true">{m.initials}</span>
+          <h2 class="founder__name">{m.name}<span class="founder__degree">, {m.degree}</span></h2>
+          <p class="founder__role">{m.role}</p>
+          <p class="founder__function">{m.function}</p>
+          {m.contribution && <p class="founder__bio">{m.contribution}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<NextStep lang={lang} from="team" />

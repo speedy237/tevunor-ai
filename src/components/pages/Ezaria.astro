@@ -1,0 +1,44 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import imagerie from '../../assets/imagerie.jpg';
+import StudyReview from '../StudyReview.astro';
+import NextStep from '../NextStep.astro';
+import { t, type Locale } from '../../i18n';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const d = t(lang);
+const icons = { results: 'FileText', voice: 'Mic', research: 'Columns2', imaging: 'ScanLine', surgery: 'Activity' } as const;
+---
+<section class="page-hero">
+  <div class="wrap narrow">
+    <p class="eyebrow eyebrow--light">{d.ezaria.eyebrow}</p>
+    <h1>{d.ezaria.title}</h1>
+    <p class="lead">{d.ezaria.lead}</p>
+    <nav class="page-index" aria-label={d.ezaria.indexLabel}>
+      <ul>{d.ezaria.features.map((f) => <li><a href={`#${f.id}`}>{f.title.replace(/\.$/, '')}</a></li>)}</ul>
+    </nav>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <ul class="features">
+      {d.ezaria.features.map((f) => (
+        <li class={`feature feature--${f.id}`} id={f.id}>
+          <div class="feature__text">
+            <h2><Icon name={icons[f.id as keyof typeof icons] ?? 'FileText'} size={24} /> {f.title}</h2>
+            <p>{f.text}</p>
+          </div>
+          {f.id === 'imaging' && (
+            <figure class="feature__media">
+              <Picture src={imagerie} formats={['avif', 'webp']} widths={[480, 720, 1000, 1400]} sizes="(max-width: 960px) 100vw, 50vw" alt={d.ezaria.imagingPhotoAlt} loading="lazy" />
+              <figcaption>{d.common.photoCaption}</figcaption>
+            </figure>
+          )}
+          {f.id === 'research' && <StudyReview lang={lang} />}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<NextStep lang={lang} from="ezaria" />

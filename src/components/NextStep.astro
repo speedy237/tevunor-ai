@@ -1,0 +1,20 @@
+---
+/** Bandeau de fin de page : oriente vers la rubrique suivante du parcours de lecture. */
+import Icon from './Icon.astro';
+import { t, href, type Locale } from '../i18n';
+type From = 'ezaria' | 'workflow' | 'approach' | 'team' | 'partners';
+interface Props { lang: Locale; from: From }
+const { lang, from } = Astro.props;
+const d = t(lang);
+const targets = { ezaria: 'workflow', workflow: 'approach', approach: 'team', team: 'partners', partners: 'contact' } as const;
+const n = d.next[from];
+---
+<section class="section section--night next-step">
+  <div class="wrap next-step__inner">
+    <div>
+      <p class="eyebrow eyebrow--light">{d.next.label}</p>
+      <p class="next-step__title">{n.title}</p>
+    </div>
+    <a class="btn btn--primary" href={href(targets[from], lang)}>{n.link} <Icon name="ArrowRight" size={18} /></a>
+  </div>
+</section>

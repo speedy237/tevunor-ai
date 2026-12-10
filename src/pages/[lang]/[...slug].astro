@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Home from '../../components/pages/Home.astro';
+import Ezaria from '../../components/pages/Ezaria.astro';
+import Workflow from '../../components/pages/Workflow.astro';
+import Approach from '../../components/pages/Approach.astro';
+import Team from '../../components/pages/Team.astro';
+import Partners from '../../components/pages/Partners.astro';
+import Contact from '../../components/pages/Contact.astro';
+import Legal from '../../components/pages/Legal.astro';
+import { locales, pages, slugFor, type Locale, type PageKey } from '../../i18n';
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) =>
+    pages.map((page) => ({ params: { lang, slug: slugFor(page, lang) || undefined }, props: { page } })),
+  );
+}
+
+const lang = Astro.params.lang as Locale;
+const { page } = Astro.props as { page: PageKey };
+const views = { home: Home, ezaria: Ezaria, workflow: Workflow, approach: Approach, team: Team, partners: Partners, contact: Contact, legal: Legal };
+const View = views[page];
+---
+<Base lang={lang} page={page}>
+  <View lang={lang} />
+</Base>

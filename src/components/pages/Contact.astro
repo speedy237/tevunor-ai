@@ -1,0 +1,18 @@
+---
+import ContactComposer from '../ContactComposer.astro';
+import { t, type Locale } from '../../i18n';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const d = t(lang);
+---
+<section class="page-hero">
+  <div class="wrap narrow">
+    <p class="eyebrow eyebrow--light">{d.contact.eyebrow}</p>
+    <h1>{d.contact.title}</h1>
+    <p class="lead">{d.contact.intro}</p>
+    <p class="page-hero__note">{d.contact.howTo}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap narrow"><ContactComposer lang={lang} /></div>
+</section>

@@ -1,0 +1,37 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { t, href, otherLocale, type Locale, type PageKey } from '../i18n';
+
+interface Props { lang: Locale; page: PageKey | 'notFound' }
+const { lang, page } = Astro.props;
+const d = t(lang);
+const other = otherLocale(lang);
+const items = ['home', 'ezaria', 'workflow', 'approach', 'team', 'partners'] as const;
+const current = page;
+const switchHref = page === 'notFound' ? href('home', other) : href(page, other);
+---
+<header class={`site-header${page !== "home" ? " is-solid is-always-solid" : ""}`} data-header>
+  <div class="wrap site-header__bar">
+    <a class="site-header__brand" href={href('home', lang)}>
+      <Logo surface="sombre" height={44} lang={lang} />
+    </a>
+    <button class="site-header__burger" type="button" aria-expanded="false" aria-controls="site-menu" data-burger
+      data-open-label={d.nav.openMenu} data-close-label={d.nav.closeMenu} aria-label={d.nav.openMenu}>
+      <span class="burger-open"><Icon name="Menu" /></span><span class="burger-close"><Icon name="X" /></span>
+    </button>
+    <nav id="site-menu" class="site-nav" aria-label={d.nav.label} data-menu>
+      <ul>
+        {items.map((key) => (
+          <li><a href={href(key, lang)} aria-current={current === key ? 'page' : undefined}>{d.nav[key]}</a></li>
+        ))}
+      </ul>
+      <div class="site-nav__actions">
+        <a class="lang-switch" href={switchHref} hreflang={other} lang={other} data-lang-switch>
+          <Icon name="Globe" size={18} /><span>{other.toUpperCase()}</span><span class="visually-hidden"> — {d.nav.switchLabel}</span>
+        </a>
+        <a class="btn btn--primary btn--small" href={href('contact', lang)} aria-current={current === 'contact' ? 'page' : undefined}>{d.nav.contact}</a>
+      </div>
+    </nav>
+  </div>
+</header>

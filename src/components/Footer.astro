@@ -1,0 +1,30 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+import { t, href, otherLocale, format, type Locale, type PageKey } from '../i18n';
+
+interface Props { lang: Locale; page: PageKey | 'notFound' }
+const { lang, page } = Astro.props;
+const d = t(lang);
+const other = otherLocale(lang);
+const items = ['home', 'ezaria', 'workflow', 'approach', 'team', 'partners', 'contact'] as const;
+const switchHref = page === 'notFound' ? href('home', other) : href(page, other);
+---
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div>
+      <a class="site-footer__brand" href={href('home', lang)}><Logo surface="sombre" height={52} lang={lang} /></a>
+      <p class="site-footer__status">{d.common.inDevelopment}</p>
+    </div>
+    <nav aria-label={d.nav.label}>
+      <ul>{items.map((key) => <li><a href={href(key, lang)}>{d.nav[key]}</a></li>)}</ul>
+    </nav>
+    <div class="site-footer__meta">
+      <p><span class="site-footer__label">{d.footer.contactLabel}</span><br />{site.demoContact ? <><span>{site.contactEmail}</span><br /><small>{d.contact.fictiveNote}</small></> : <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>}</p>
+      <p><a href={switchHref} hreflang={other} lang={other}><Icon name="Globe" size={18} /> {d.nav.switchTo}</a></p>
+      <p><a href={href('legal', lang)}><Icon name="ShieldCheck" size={18} /> {d.footer.legal}</a></p>
+    </div>
+  </div>
+  <div class="wrap site-footer__bottom"><span>{format(d.footer.rights, { year: site.year })}</span></div>
+</footer>
