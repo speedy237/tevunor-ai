@@ -1,22 +1,22 @@
-# CLAUDE.md — Portail web EZERIA
+# CLAUDE.md — Portail web EZERIA HealthCare Systems
 
 Règles, conventions et décisions du projet. À lire avant toute modification et à
 mettre à jour à chaque décision structurante.
 
 ## 1. Le projet
 
-Portail institutionnel bilingue (FR par défaut, EN complet) de **EZERIA**,
-deeptech en intelligence artificielle médicale. Il présente la vision, les trois
-cofondateurs, l'approche et le produit en conception **Ezeria HealthCare Systems**,
-un assistant de recherche clinique dont la première application envisagée est la préparation de
+Portail institutionnel bilingue (FR par défaut, EN complet) de **EZERIA HealthCare
+Systems**, deeptech en intelligence artificielle médicale. Il présente la vision,
+les trois cofondateurs, l'approche et le produit en conception **EZERIA**, un
+assistant de recherche clinique dont la première application envisagée est la préparation de
 la revue des critères d'essais cliniques en oncologie (cancer du sein en premier
 exemple).
 
-**Nommage (décision de Louis, 2026-12-10)** : l'entreprise s'appelle **EZERIA**
-et le produit **Ezeria HealthCare Systems**. L'ancien nom **TEVUNOR AI** n'est
-plus utilisé, nulle part dans le site. Le brief et le kit graphique d'origine
-portent encore l'ancien nom : leurs textes sont repris en remplaçant TEVUNOR AI
-par EZERIA et l'ancien produit « EZERIA » par Ezeria HealthCare Systems.
+**Nommage (décision de Louis, 2026-12-10)** : l'entreprise s'appelle **EZERIA
+HealthCare Systems** et le produit (l'assistant d'IA) **EZERIA**. L'ancien nom
+**TEVUNOR AI** n'est plus utilisé, nulle part dans le site. Le brief et le kit
+graphique d'origine portent encore l'ancien nom : leurs textes sont repris en
+remplaçant TEVUNOR AI par EZERIA HealthCare Systems ; EZERIA reste le produit.
 
 Publics : cliniciens, chercheurs, partenaires, incubateurs, investisseurs, presse.
 
@@ -36,10 +36,10 @@ Publics : cliniciens, chercheurs, partenaires, incubateurs, investisseurs, press
 - Signatures exactes, à ne jamais modifier :
   - FR : « L'intelligence qui éclaire la médecine. » (italique sur « la médecine. »)
   - EN : “Intelligence that illuminates medicine.” (italique sur “medicine.”)
-- Toujours distinguer l'entreprise **EZERIA** du produit **Ezeria HealthCare
-  Systems** : les noms sont proches, le contexte doit lever toute ambiguïté.
-- Ezeria HealthCare Systems est **en conception**. Ne jamais écrire que le
-  produit traite ou guérit,
+- Toujours distinguer l'entreprise **EZERIA HealthCare Systems** du produit
+  **EZERIA** : les noms sont proches, le contexte doit lever toute ambiguïté.
+  « EZERIA » seul désigne toujours le produit.
+- EZERIA est **en conception**. Ne jamais écrire que le produit traite ou guérit,
   pose un diagnostic, prescrit, détermine l'éligibilité à un essai ou remplace
   un professionnel.
 - Ne rien inventer : ni chiffres d'impact, résultats, témoignages, clients,
@@ -97,10 +97,10 @@ Aucune couleur en dur hors de ce fichier.
 
 ### Logo
 
-- Une seule famille de logo. Un logo EZERIA reste à créer : les pistes fournies
+- Une seule famille de logo. Un logo EZERIA HealthCare Systems reste à créer : les pistes fournies
   portent l'ancien nom (voir §8).
-- Mot-symbole de l'entreprise : `EZERIA` en capitales (déclinaisons couleur à
-  définir avec le nouveau logo).
+- Mot-symbole de l'entreprise : `EZERIA HealthCare Systems` (graphie et
+  déclinaisons couleur à définir avec le nouveau logo).
 - Sur sombre : symbole en or, mot-symbole en blanc. Sur clair : mot-symbole en
   nuit, symbole en bronze.
 - Zone libre ≥ 1/4 de la hauteur du symbole ; sous 140 px de large, symbole seul
@@ -162,8 +162,8 @@ Une PR n'est prête que si :
 | 2026-12-09 | Site statique Astro + TypeScript, hébergement Netlify | Proposée |
 | 2026-12-09 | Pages dédiées par rubrique plutôt qu'une page unique | Proposée |
 | 2026-12-09 | Aucune production sans accord écrit de Louis | Actée |
-| 2026-12-10 | Entreprise renommée EZERIA ; produit nommé Ezeria HealthCare Systems ; abandon de TEVUNOR AI | Actée |
-| 2026-12-10 | Nouveau logo EZERIA à créer (les pistes fournies portent l'ancien nom) | En attente |
-| 2026-12-09 | Domaine (vérification des domaines ezeria en cours), adresse réelle et mentions légales | En attente |
+| 2026-12-10 | Entreprise renommée EZERIA HealthCare Systems ; le produit reste EZERIA ; abandon de TEVUNOR AI | Actée |
+| 2026-12-10 | Nouveau logo EZERIA HealthCare Systems à créer (les pistes fournies portent l'ancien nom) | En attente |
+| 2026-12-09 | Domaine (ezeriahealth .com/.ca/.fr et ezeria.ca libres ; ezeria.com en vente ; ezeria.fr détenu par un tiers), adresse réelle et mentions légales | En attente |
 | 2026-12-10 | Renommage éventuel du dépôt `tevunor-ai` | En attente |
 | 2026-12-09 | Visibilité du dépôt (public ou privé) | En attente |
