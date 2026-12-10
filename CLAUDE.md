@@ -7,16 +7,17 @@ mettre à jour à chaque décision structurante.
 
 Portail institutionnel bilingue (FR par défaut, EN complet) de **Ezaria HealthCare
 System**, deeptech en intelligence artificielle médicale. Il présente la vision,
-les trois cofondateurs, l'approche et le produit en conception **EZERIA**, un
+les trois cofondateurs, l'approche et le produit en conception **EZARIA**, un
 assistant de recherche clinique dont la première application envisagée est la préparation de
 la revue des critères d'essais cliniques en oncologie (cancer du sein en premier
 exemple).
 
 **Nommage (décision de Louis, 2026-12-10, graphie « Ezaria HealthCare System » au singulier)** : l'entreprise s'appelle **Ezaria
-HealthCare System** et le produit (l'assistant d'IA) **EZERIA**. L'ancien nom
+HealthCare System** et le produit (l'assistant d'IA) **EZARIA**. L'ancien nom
 **TEVUNOR AI** n'est plus utilisé, nulle part dans le site. Le brief et le kit
 graphique d'origine portent encore l'ancien nom : leurs textes sont repris en
-remplaçant TEVUNOR AI par Ezaria HealthCare System ; EZERIA reste le produit.
+remplaçant TEVUNOR AI par Ezaria HealthCare System et le nom de produit
+d'origine par EZARIA.
 
 Publics : cliniciens, chercheurs, partenaires, incubateurs, investisseurs, presse.
 
@@ -37,10 +38,9 @@ Publics : cliniciens, chercheurs, partenaires, incubateurs, investisseurs, press
   - FR : « L'intelligence qui éclaire la médecine. » (italique sur « la médecine. »)
   - EN : “Intelligence that illuminates medicine.” (italique sur “medicine.”)
 - Toujours distinguer l'entreprise **Ezaria HealthCare System** du produit
-  **EZERIA** : les noms se ressemblent beaucoup à l'oral, le contexte doit
-  lever toute ambiguïté.
-  « EZERIA » seul désigne toujours le produit.
-- EZERIA est **en conception**. Ne jamais écrire que le produit traite ou guérit,
+  **EZARIA** : le contexte doit lever toute ambiguïté. « EZARIA » seul
+  désigne toujours le produit.
+- EZARIA est **en conception**. Ne jamais écrire que le produit traite ou guérit,
   pose un diagnostic, prescrit, détermine l'éligibilité à un essai ou remplace
   un professionnel.
 - Ne rien inventer : ni chiffres d'impact, résultats, témoignages, clients,
@@ -56,7 +56,7 @@ Publics : cliniciens, chercheurs, partenaires, incubateurs, investisseurs, press
   présentée comme des partenaires réels.
 - Adresse de contact **fictive** tant qu'aucune adresse réelle n'est validée
   (celle du brief, `contact@tevunor-ai.ca`, porte l'ancien nom et sera remplacée
-  par une adresse fictive en ezeria ou par l'adresse réelle). Elle est affichée
+  par une adresse fictive en ezaria ou par l'adresse réelle). Elle est affichée
   avec la mention
   « Adresse fictive de démonstration. Aucun message ne sera envoyé. » /
   « Example address. No email will be sent. » Aucun envoi, aucun `mailto`,
@@ -163,8 +163,8 @@ Une PR n'est prête que si :
 | 2026-12-09 | Site statique Astro + TypeScript, hébergement Netlify | Proposée |
 | 2026-12-09 | Pages dédiées par rubrique plutôt qu'une page unique | Proposée |
 | 2026-12-09 | Aucune production sans accord écrit de Louis | Actée |
-| 2026-12-10 | Entreprise renommée Ezaria HealthCare System ; le produit reste EZERIA ; abandon de TEVUNOR AI | Actée |
+| 2026-12-10 | Entreprise renommée Ezaria HealthCare System ; le produit reste EZARIA ; abandon de TEVUNOR AI | Actée |
 | 2026-12-10 | Nouveau logo Ezaria HealthCare System à créer (les pistes fournies portent l'ancien nom) | En attente |
-| 2026-12-09 | Domaine (ezaria.ca et ezaria.fr libres ; ezaria.com pris ; ezariahealth et ezariahealthcare à vérifier ; ezeria.ca libre pour le produit), adresse réelle et mentions légales | En attente |
+| 2026-12-09 | Domaine (ezaria.ca et ezaria.fr libres ; ezaria.com pris ; ezariahealth et ezariahealthcare à vérifier), adresse réelle et mentions légales | En attente |
 | 2026-12-10 | Renommage éventuel du dépôt `tevunor-ai` | En attente |
 | 2026-12-09 | Visibilité du dépôt (public ou privé) | En attente |
