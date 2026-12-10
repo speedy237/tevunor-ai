@@ -9,7 +9,7 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/brand/'),
+      filter: (page) => !page.includes('/brand/') && page !== 'https://ezariahealth.com/',
       i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-US' } },
     }),
   ],
